@@ -15,6 +15,7 @@ export const routing = defineRouting({
       hu: "/szolgaltatasok",
       en: "/services",
     },
+    "/portfolio": "/portfolio",
     "/contact": {
       hu: "/kapcsolat",
       en: "/contact",

@@ -14,7 +14,7 @@ export default function SectionBadge({
     <Badge
       variant="outline"
       className={cn(
-        "h-auto gap-2 px-3 py-1.5 rounded-full bg-elevated border-line text-accent font-medium text-xs",
+        "h-auto gap-2 px-3 py-1.5 rounded-full bg-elevated border-line text-link font-medium text-xs",
         className
       )}
     >

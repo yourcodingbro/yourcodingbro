@@ -49,7 +49,7 @@ const PROJECTS = [
   {
     label: "Online jegyfoglalás",
     problem:
-      "Egy mozi kezelte a jegyfoglalásokat telefonon és e-mailben. Forgalmas időszakokban a személyzet ideje nagy részét telefonálással töltötte.",
+      "Egy mozi kezelte a jegyfoglalásokat telefonon és emailben. Forgalmas időszakokban a személyzet ideje nagy részét telefonálással töltötte.",
     work: "Újraépítettem a weboldalukat és beépítettem egy online foglalási folyamatot. Az ügyfelek most böngészhetik a műsorrendet, kiválaszthatják a helyüket, és lefoglalhatják a jegyüket hívás nélkül.",
     link: "/portfolio",
   },
@@ -83,10 +83,10 @@ const TESTIMONIALS = [
 
 function Problems() {
   return (
-    <Section depth="circles" depthColor="bg-violet/10">
+    <Section depth="circles" depthColor="bg-accent-light/10">
       <Container>
         <Reveal>
-          <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-fg mb-10 sm:mb-14">
+          <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-fg-primary mb-10 sm:mb-14">
             Ismerős valamelyik?
           </h2>
         </Reveal>
@@ -113,13 +113,13 @@ function Problems() {
                   </div>
                   {/* Text: heading, problem in client voice, solution in my voice */}
                   <div className="md:w-3/5">
-                    <span className="text-accent text-xs font-semibold uppercase tracking-widest">
+                    <span className="text-link text-xs font-semibold uppercase tracking-widest">
                       {s.heading}
                     </span>
-                    <p className="mt-3 text-fg-2 text-lg sm:text-xl font-medium italic leading-snug">
+                    <p className="mt-3 text-fg-secondary text-lg sm:text-xl font-medium italic leading-snug">
                       &ldquo;{s.problem}&rdquo;
                     </p>
-                    <p className="mt-4 text-fg-3 text-base leading-relaxed">
+                    <p className="mt-4 text-fg-muted text-base leading-relaxed">
                       {s.solution}
                     </p>
                   </div>
@@ -183,16 +183,16 @@ export default function AboutPage() {
       <Section depth="row" depthColor="via-brand/5">
         <Container>
           <Reveal className="max-w-2xl">
-            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-fg mb-5">
+            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-fg-primary mb-5">
               Elég, ha elmondod, hol akad el a munka.
             </h2>
-            <p className="text-fg-2 text-base leading-relaxed mb-4">
+            <p className="text-fg-secondary text-base leading-relaxed mb-4">
               Az első lépés nem az, hogy megmondom, mit kell fejleszteni. Az
               első lépés az, hogy megértjük, mi vesz el tőled időt és energiát.
               Ha ez megvan, megállapodunk abban, mit fogok elkészíteni és
               mikorra — szóval mindig tudod, hol tartunk.
             </p>
-            <p className="text-fg-3 text-base leading-relaxed">
+            <p className="text-fg-muted text-base leading-relaxed">
               Az egyeztetett határidőket komolyan veszem: ha valami változik,
               előre szólok, nem utólag mentegetőzöm. Átadás előtt
               végigellenőrzöm a munkát, hogy ne maradjon olyasmi, amit később
@@ -207,17 +207,17 @@ export default function AboutPage() {
         <Container>
           <div className="grid grid-cols-1 lg:grid-cols-[1fr_auto] gap-10 lg:gap-16 items-start">
             <Reveal>
-              <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-fg mb-4">
+              <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-fg-primary mb-4">
                 Nagy Viktor vagyok — a Your Coding Bro mögött.
               </h2>
-              <p className="text-fg-2 text-base leading-relaxed mb-3">
+              <p className="text-fg-secondary text-base leading-relaxed mb-3">
                 Több mint 10 éve dolgozom szoftverfejlesztőként. Az elmúlt
                 években főként kisvállalkozásokkal és kis csapatokkal dolgoztam:
                 weboldalakat és webshopokat készítettem, meglévő rendszereket
                 modernizáltam, egyedi szoftvereket és folyamatautomatizálásokat
                 építettem.
               </p>
-              <p className="text-fg-3 text-base leading-relaxed">
+              <p className="text-fg-muted text-base leading-relaxed">
                 Velem közvetlenül a kóddal foglalkozó emberrel dolgozol — nem
                 projektmenedzserrel vagy közvetítővel. Szeretem, ha az átadás
                 után te tudod irányítani, amit csináltunk, és nem szorulsz rá
@@ -229,7 +229,7 @@ export default function AboutPage() {
               className="flex lg:justify-end shrink-0"
             >
               {/* Portrait placeholder — replace img src when portrait is available */}
-              <div className="w-24 h-24 rounded-2xl bg-gradient-to-br from-brand to-accent flex items-center justify-center text-white text-2xl font-bold select-none">
+              <div className="w-24 h-24 rounded-2xl bg-gradient-to-br from-brand to-complementary flex items-center justify-center text-white text-2xl font-bold select-none">
                 NV
               </div>
             </Reveal>
@@ -238,10 +238,10 @@ export default function AboutPage() {
       </Section>
 
       {/* 5. Testimonials */}
-      <Section depth="circles" depthColor="bg-violet/10">
+      <Section depth="circles" depthColor="bg-accent-light/10">
         <Container>
           <Reveal className="mb-8 sm:mb-10">
-            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-fg">
+            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-fg-primary">
               Amit az ügyfelek mondanak
             </h2>
           </Reveal>
@@ -259,7 +259,7 @@ export default function AboutPage() {
       <Section>
         <Container>
           <Reveal className="mb-8 sm:mb-12">
-            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-fg">
+            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-fg-primary">
               Néhány projekt
             </h2>
           </Reveal>
@@ -267,16 +267,18 @@ export default function AboutPage() {
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
             {PROJECTS.map((p, i) => (
               <Reveal key={p.label} delay={(i + 1) * STAGGER_REVEAL_DELAY}>
-                <div className="gradient-border rounded-2xl p-7 h-full flex flex-col">
-                  <span className="text-accent text-xs font-semibold uppercase tracking-widest mb-4">
+                <div className="ycb-card rounded-2xl p-7 h-full flex flex-col">
+                  <span className="text-link text-xs font-semibold uppercase tracking-widest mb-4">
                     {p.label}
                   </span>
-                  <p className="text-fg-3 text-sm leading-relaxed mb-3">
-                    <span className="text-fg-2 font-medium">A helyzet: </span>
+                  <p className="text-fg-muted text-sm leading-relaxed mb-3">
+                    <span className="text-fg-secondary font-medium">
+                      A helyzet:{" "}
+                    </span>
                     {p.problem}
                   </p>
-                  <p className="text-fg-3 text-sm leading-relaxed mb-5">
-                    <span className="text-fg-2 font-medium">
+                  <p className="text-fg-muted text-sm leading-relaxed mb-5">
+                    <span className="text-fg-secondary font-medium">
                       Mit csináltam:{" "}
                     </span>
                     {p.work}
@@ -285,7 +287,7 @@ export default function AboutPage() {
                     <div className="mt-auto pt-2">
                       <Link
                         href={p.link}
-                        className="text-accent text-xs font-semibold hover:underline"
+                        className="text-link text-xs font-semibold hover:underline"
                       >
                         Részletek →
                       </Link>
@@ -299,7 +301,7 @@ export default function AboutPage() {
           <Reveal className="mt-6 text-center">
             <Link
               href="/portfolio"
-              className="text-accent text-sm font-semibold hover:underline"
+              className="text-link text-sm font-semibold hover:underline"
             >
               Az összes projekt megtekintése →
             </Link>

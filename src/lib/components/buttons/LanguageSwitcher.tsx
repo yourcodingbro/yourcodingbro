@@ -18,7 +18,7 @@ const localeLabels: Record<string, string> = {
   hu: "HU",
 };
 
-export default function LanguageSwitcher() {
+export default function LanguageSwitcher({ className }: { className?: string }) {
   const locale = useLocale();
   const router = useRouter();
   const pathname = usePathname();
@@ -41,7 +41,8 @@ export default function LanguageSwitcher() {
         aria-label={t("languageLabel")}
         className={cn(
           buttonVariants({ variant: "ghost", size: "icon" }),
-          "cursor-pointer data-[size=sm]:rounded-lg p-0 data-[size=sm]:size-9 text-fg-3 hover:text-fg transition-all duration-150 dark:bg-transparent dark:hover:bg-muted hover:bg-muted"
+          "cursor-pointer data-[size=sm]:rounded-lg p-0 data-[size=sm]:size-9 text-fg-muted hover:text-fg-primary transition-all duration-150 dark:bg-transparent hover:bg-secondary/15",
+          className
         )}
       >
         <Globe className="w-5 h-5" />

@@ -3,13 +3,14 @@
 import Image from "next/image";
 import { Boxes } from "lucide-react";
 import cn from "classnames";
+import { useTranslations } from "next-intl";
 import { Button } from "@/lib/components/ui/button";
 import type { Project, ProjectType, ProjectStatus } from "@/types/project";
 
 export const typeStyle: Record<ProjectType, string> = {
-  "App Development": "bg-brand/10 text-brand border-brand/25",
-  Automation: "bg-violet/10 text-violet border-violet/25",
-  "UI/UX Design": "bg-accent/10 text-accent border-accent/25",
+  "App Development": "bg-brand/10 text-link border-brand/25",
+  Automation: "bg-accent-light/10 text-accent-lighter border-accent-light/25",
+  "UI/UX Design": "bg-link/10 text-link border-complementary/25",
   Optimization: "bg-emerald-500/10 text-emerald-400 border-emerald-500/25",
   SaaS: "bg-orange-400/10 text-orange-400 border-orange-400/25",
   Integration: "bg-pink-500/10 text-pink-400 border-pink-500/25",
@@ -17,16 +18,21 @@ export const typeStyle: Record<ProjectType, string> = {
 
 export const statusStyle: Record<ProjectStatus, string> = {
   Live: "bg-emerald-500/10 text-emerald-400 border-emerald-500/25",
-  Offline: "bg-fg-4/10 text-fg-4 border-line",
+  Offline: "bg-fg-subtle/10 text-fg-subtle border-line",
   "In Progress": "bg-amber-400/10 text-amber-400 border-amber-400/25",
 };
+
+const monoChip = "bg-transparent text-fg-secondary border-line";
 
 export type ProjectCardProps = {
   item: Project;
   onClick: () => void;
+  chipTone?: "color" | "mono";
 };
 
-export default function ProjectCard({ item, onClick }: ProjectCardProps) {
+export default function ProjectCard({ item, onClick, chipTone = "color" }: ProjectCardProps) {
+  const mono = chipTone === "mono";
+  const t = useTranslations("pages.projects");
   return (
     <Button
       data-card
@@ -41,7 +47,8 @@ export default function ProjectCard({ item, onClick }: ProjectCardProps) {
             src={item.thumbnail}
             alt={item.translation.title}
             fill
-            sizes="350px"
+            // Card width: a third of the 1152px container on desktop, half on tablets, 85% of the phone width.
+            sizes="(min-width: 1024px) 360px, (min-width: 640px) 50vw, 85vw"
             className="object-cover"
           />
         ) : (
@@ -57,33 +64,33 @@ export default function ProjectCard({ item, onClick }: ProjectCardProps) {
       </div>
 
       <div className="flex flex-col gap-3 p-5 w-full rounded-b-2xl transition-colors duration-300 hover:bg-elevated/50">
-        <h3 className="text-base font-semibold leading-snug text-fg">
+        <h3 className="text-base font-semibold leading-snug text-fg-primary">
           {item.translation.title}
         </h3>
 
         <div className="flex flex-wrap gap-1.5">
-          {item.type.map((t) => (
+          {item.type.map((type) => (
             <span
-              key={t}
+              key={type}
               className={cn(
                 "inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium border",
-                typeStyle[t]
+                mono ? monoChip : typeStyle[type]
               )}
             >
-              {t}
+              {t(`types.${type}`)}
             </span>
           ))}
           <span
             className={cn(
               "inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium border",
-              statusStyle[item.status]
+              mono ? monoChip : statusStyle[item.status]
             )}
           >
-            {item.status}
+            {t(`status.${item.status}`)}
           </span>
         </div>
 
-        <p className="text-sm leading-relaxed text-fg-3 line-clamp-2">
+        <p className="text-sm leading-relaxed text-fg-muted light:text-fg-secondary line-clamp-2">
           {item.translation.short_desc}
         </p>
       </div>

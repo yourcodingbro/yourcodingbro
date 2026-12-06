@@ -50,15 +50,15 @@ export default function PortfolioPage() {
   return (
     <>
       {/* Hero */}
-      <Section depth="circles" depthColor="bg-violet/15">
+      <Section depth="circles" depthColor="bg-accent-light/15">
         <Container>
           <Reveal className="pt-8 sm:pt-12 pb-4">
             <SectionBadge>Portfolio</SectionBadge>
-            <h1 className="mt-5 text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-fg">
+            <h1 className="mt-5 text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-fg-primary">
               {tPortfolio("title")}
               <span className="gradient-text">{tPortfolio("titleHighlight")}</span>
             </h1>
-            <p className="mt-4 text-fg-3 text-base sm:text-lg max-w-2xl">
+            <p className="mt-4 text-fg-muted text-base sm:text-lg max-w-2xl">
               {tPortfolio("description")}
             </p>
           </Reveal>
@@ -71,7 +71,7 @@ export default function PortfolioPage() {
           <Carousel setApi={setApi} opts={{ align: "start", loop: false }}>
             <Reveal delay={SLOW_STAGGER_REVEAL_DELAY}>
               {isError ? (
-                <p className="py-12 text-sm text-center text-fg-4">
+                <p className="py-12 text-sm text-center text-fg-subtle">
                   {tPortfolio("error")}
                 </p>
               ) : isLoading ? (
@@ -79,7 +79,7 @@ export default function PortfolioPage() {
                   {Array.from({ length: 3 }).map((_, i) => (
                     <div
                       key={i}
-                      className="overflow-hidden rounded-2xl animate-pulse gradient-border"
+                      className="overflow-hidden rounded-2xl animate-pulse ycb-card"
                     >
                       <div className="aspect-video bg-elevated" />
                       <div className="flex flex-col gap-3 p-5">
@@ -111,8 +111,8 @@ export default function PortfolioPage() {
                         className={cn(
                           "rounded-full transition-all duration-200",
                           i === selectedIndex
-                            ? "w-5 h-1.5 bg-accent"
-                            : "w-1.5 h-1.5 bg-line hover:bg-fg-4"
+                            ? "w-5 h-1.5 bg-link"
+                            : "w-1.5 h-1.5 bg-line hover:bg-fg-subtle"
                         )}
                       />
                     ))}
@@ -133,11 +133,11 @@ export default function PortfolioPage() {
       <Section>
         <Container>
           <Reveal className="mb-8 sm:mb-12">
-            <h2 className="text-3xl font-bold tracking-tight sm:text-4xl text-fg">
+            <h2 className="text-3xl font-bold tracking-tight sm:text-4xl text-fg-primary">
               {tSocial("title")}
               <span className="gradient-text">{tSocial("titleHighlight")}</span>
             </h2>
-            <p className="mt-3 text-fg-3 max-w-2xl text-base sm:text-lg">
+            <p className="mt-3 text-fg-muted max-w-2xl text-base sm:text-lg">
               {tSocial("description")}
             </p>
           </Reveal>

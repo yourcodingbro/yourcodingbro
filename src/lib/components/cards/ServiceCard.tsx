@@ -35,7 +35,7 @@ export default function ServiceCard({
   const hasMore = extra.length > 0;
 
   return (
-    <div className="gradient-border rounded-2xl p-7 flex flex-col hover:bg-elevated/50 transition-all duration-300">
+    <div className="ycb-card rounded-2xl p-7 flex flex-col hover:bg-elevated/50 transition-all duration-300">
       <div
         className={cn(
           "inline-flex p-3 rounded-xl bg-gradient-to-br mb-5 self-start",
@@ -45,18 +45,18 @@ export default function ServiceCard({
         <div className="text-white">{icon}</div>
       </div>
 
-      <h3 className="text-fg font-bold text-xl mb-1">{title}</h3>
-      <p className="text-accent text-xs font-semibold uppercase tracking-widest mb-4">
+      <h3 className="text-fg-primary font-bold text-xl mb-1">{title}</h3>
+      <p className="text-link text-xs font-semibold uppercase tracking-widest mb-4">
         {tagline}
       </p>
 
-      <p className="text-fg-3 text-sm leading-relaxed mb-6">{description}</p>
+      <p className="text-fg-muted text-sm leading-relaxed mb-6">{description}</p>
 
       <ul className="flex flex-col gap-2.5">
         {initial.map((b) => (
           <li key={b} className="flex items-start gap-2.5">
-            <CheckCircle2 className="w-4 h-4 text-accent shrink-0 mt-0.5" />
-            <span className="text-fg-2 text-sm">{b}</span>
+            <CheckCircle2 className="w-4 h-4 text-link shrink-0 mt-0.5" />
+            <span className="text-fg-secondary text-sm">{b}</span>
           </li>
         ))}
       </ul>
@@ -73,8 +73,8 @@ export default function ServiceCard({
             <ul className="flex flex-col gap-2.5 pt-2.5">
               {extra.map((b) => (
                 <li key={b} className="flex items-start gap-2.5">
-                  <CheckCircle2 className="w-4 h-4 text-accent shrink-0 mt-0.5" />
-                  <span className="text-fg-2 text-sm">{b}</span>
+                  <CheckCircle2 className="w-4 h-4 text-link shrink-0 mt-0.5" />
+                  <span className="text-fg-secondary text-sm">{b}</span>
                 </li>
               ))}
             </ul>

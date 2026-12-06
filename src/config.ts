@@ -6,3 +6,5 @@ export const SERVICE_ID = `${BASE_URL}/#service`;
 
 export const SLOW_STAGGER_REVEAL_DELAY = 100;
 export const STAGGER_REVEAL_DELAY = 80;
+
+export const RESPONSE_HOURS = 48;

@@ -7,10 +7,12 @@ export const NAV_ITEMS: Navigation = {
   },
   services: {
     href: "/services",
+    homeHref: "#services",
     labelKey: "navLinks.services",
   },
   portfolio: {
     href: "/portfolio",
+    homeHref: "#portfolio",
     labelKey: "navLinks.work",
   },
   testimonials: {
@@ -19,6 +21,7 @@ export const NAV_ITEMS: Navigation = {
   },
   contact: {
     href: "/contact",
+    homeHref: "#contact",
     labelKey: "navLinks.contact",
   },
 } as const;

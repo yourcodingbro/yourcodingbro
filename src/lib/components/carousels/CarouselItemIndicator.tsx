@@ -24,8 +24,8 @@ export default function CarouselItemIndicator({
           className={cn(
             "cursor-pointer rounded-full transition-all duration-200",
             i === selectedIndex
-              ? "w-4 h-1.5 bg-accent dark:bg-white"
-              : "w-1.5 h-1.5 bg-fg-4 hover:bg-fg-3"
+              ? "w-4 h-1.5 bg-link dark:bg-white"
+              : "w-1.5 h-1.5 bg-fg-subtle hover:bg-fg-muted"
           )}
         />
       ))}

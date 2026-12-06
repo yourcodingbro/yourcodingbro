@@ -107,7 +107,7 @@ function ImageOrGradient({
         src={src}
         alt={alt}
         fill
-        sizes="(max-width: 768px) 300px, 450px"
+        sizes="(max-width: 640px) 100vw, 576px" // the modal is max-w-xl
         className={cn(
           isThumbnail ? "object-cover" : "object-contain max-w-[80%] m-auto"
         )}

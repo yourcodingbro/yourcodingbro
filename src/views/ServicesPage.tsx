@@ -28,15 +28,15 @@ export default function ServicesPage() {
   return (
     <>
       {/* Hero */}
-      <Section depth="circles" depthColor="bg-accent/5">
+      <Section depth="circles" depthColor="bg-link/5">
         <Container>
           <Reveal className="pt-8 sm:pt-12 pb-4">
             <SectionBadge>Services</SectionBadge>
-            <h1 className="mt-5 text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-fg">
+            <h1 className="mt-5 text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-fg-primary">
               {t("title")}
               <span className="gradient-text">{t("titleHighlight")}</span>
             </h1>
-            <p className="mt-4 text-fg-3 text-base sm:text-lg max-w-2xl">
+            <p className="mt-4 text-fg-muted text-base sm:text-lg max-w-2xl">
               {t("description")}
             </p>
           </Reveal>

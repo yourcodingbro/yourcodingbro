@@ -4,8 +4,9 @@ import { useTheme } from "next-themes";
 import { Sun, Moon } from "lucide-react";
 import { Button } from "@/lib/components/ui/button";
 import { useMounted } from "@/lib/hooks/useMounted";
+import { cn } from "@/lib/utils";
 
-export default function ThemeSwitcher() {
+export default function ThemeSwitcher({ className }: { className?: string }) {
   const { resolvedTheme, setTheme } = useTheme();
   const mounted = useMounted();
 
@@ -26,7 +27,10 @@ export default function ThemeSwitcher() {
       aria-label={`Switch to ${
         resolvedTheme === "dark" ? "light" : "dark"
       } mode`}
-      className="p-0 rounded-lg transition-all duration-150 cursor-pointer text-fg-3 hover:text-fg dark:hover:bg-muted hover:bg-muted"
+      className={cn(
+        "p-0 rounded-lg transition-all duration-150 cursor-pointer text-fg-muted hover:text-fg-primary hover:bg-secondary/15",
+        className
+      )}
     />
   );
 }

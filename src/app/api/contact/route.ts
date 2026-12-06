@@ -25,7 +25,7 @@ export async function POST(req: NextRequest) {
     const body = {
       name: formData.get("name"),
       email: formData.get("email"),
-      budget: formData.get("budget"),
+      budget: formData.get("budget") ?? undefined,
       message: formData.get("message"),
       phone: formData.get("phone") ?? undefined,
     };
@@ -40,8 +40,9 @@ export async function POST(req: NextRequest) {
     }
 
     const { name, email, budget, message, phone } = parsed.data;
-    const budgetLabel =
-      BUDGET_OPTIONS.find((o) => o.value === budget)?.label ?? budget;
+    const budgetLabel = budget
+      ? (BUDGET_OPTIONS.find((o) => o.value === budget)?.label ?? budget)
+      : "Not specified";
 
     const attachmentFile = formData.get("attachment");
     const attachment =

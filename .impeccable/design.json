@@ -1,0 +1,179 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-06T12:00:00.000Z",
+  "title": "Design System: YourCodingBro",
+  "extensions": {
+    "colorMeta": {
+      "logo-blue": { "role": "primary", "displayName": "Logo Blue", "canonical": "#0C4377" },
+      "brand": {
+        "role": "primary",
+        "displayName": "YCB Brand Blue",
+        "canonical": "oklch(37.92% 0.1039 252.01)",
+        "tonalRamp": ["oklch(21.92% 0.1039 252.01)", "oklch(29.92% 0.1039 252.01)", "oklch(37.92% 0.1039 252.01)", "oklch(45.92% 0.1039 252.01)", "oklch(53.92% 0.1039 252.01)", "oklch(65% 0.08 252.01)", "oklch(80% 0.05 252.01)", "oklch(95% 0.02 252.01)"]
+      },
+      "brand-darker": { "role": "primary", "displayName": "Brand Island Navy", "canonical": "oklch(21.92% 0.1039 252.01)" },
+      "brand-dark": { "role": "primary", "displayName": "Log Panel Navy", "canonical": "oklch(29.92% 0.1039 252.01)" },
+      "brand-light": { "role": "primary", "displayName": "CTA Blue", "canonical": "oklch(45.92% 0.1039 252.01)" },
+      "brand-lighter": { "role": "primary", "displayName": "CTA Hairline Blue", "canonical": "oklch(53.92% 0.1039 252.01)" },
+      "complementary": {
+        "role": "secondary",
+        "displayName": "Complementary Sky",
+        "canonical": "oklch(75.18% 0.0664 247.33)",
+        "tonalRamp": ["oklch(23.56% 0.0546 251.96)", "oklch(40% 0.06 247.33)", "oklch(59.18% 0.0664 247.33)", "oklch(67.18% 0.0664 247.33)", "oklch(75.18% 0.0664 247.33)", "oklch(83.18% 0.0664 247.33)", "oklch(91.18% 0.0664 247.33)", "oklch(96% 0.03 247.33)"]
+      },
+      "complementary-lighter": { "role": "secondary", "displayName": "Quote Band Sky", "canonical": "oklch(91.18% 0.0664 247.33)" },
+      "complementary-fg": { "role": "secondary", "displayName": "Quote Band Ink", "canonical": "oklch(23.56% 0.0546 251.96)" },
+      "secondary": { "role": "secondary", "displayName": "Interaction Sky (alias of complementary)", "canonical": "var(--complementary)" },
+      "focus-ring": { "role": "secondary", "displayName": "Focus Ring (alias of secondary-darker)", "canonical": "var(--secondary-darker)" },
+      "accent-lighter": {
+        "role": "tertiary",
+        "displayName": "Olive Stroke",
+        "canonical": "oklch(70.01% 0.1257 121.2)",
+        "tonalRamp": ["oklch(38.01% 0.1257 121.2)", "oklch(46.01% 0.1257 121.2)", "oklch(54.01% 0.1257 121.2)", "oklch(62.01% 0.1257 121.2)", "oklch(70.01% 0.1257 121.2)", "oklch(80% 0.09 121.2)", "oklch(88% 0.06 121.2)", "oklch(95% 0.03 121.2)"]
+      },
+      "accent": { "role": "tertiary", "displayName": "Olive", "canonical": "oklch(54.01% 0.1257 121.2)" },
+      "bg": { "role": "neutral", "displayName": "Night Ground", "canonical": "oklch(13.63% 0.0364 259.2)" },
+      "surface": { "role": "neutral", "displayName": "Panel Navy", "canonical": "oklch(21.69% 0.0442 257.41)" },
+      "elevated": { "role": "neutral", "displayName": "Raised Navy", "canonical": "oklch(25.52% 0.0612 260.93)" },
+      "line": { "role": "neutral", "displayName": "Hairline", "canonical": "oklch(34.62% 0.0736 256.04)" },
+      "contrast": { "role": "neutral", "displayName": "Muted Slate", "canonical": "oklch(38.02% 0.0301 248.63)" },
+      "fg-primary": { "role": "neutral", "displayName": "Primary Text", "canonical": "oklch(98.42% 0.0034 247.86)" },
+      "fg-secondary": { "role": "neutral", "displayName": "Secondary Text", "canonical": "oklch(86.9% 0.0198 252.89)" },
+      "fg-muted": { "role": "neutral", "displayName": "Muted Text", "canonical": "oklch(71.07% 0.0351 256.79)" },
+      "fg-subtle": { "role": "neutral", "displayName": "Subtle Text", "canonical": "oklch(55.44% 0.0407 257.42)" }
+    },
+    "typographyMeta": {
+      "display-xl": { "displayName": "Display XL", "purpose": "Hero h1 at xl; closing contact h2 at lg." },
+      "display-lg": { "displayName": "Display L", "purpose": "Services h2 at lg." },
+      "headline": { "displayName": "Headline", "purpose": "Other section h2s from sm (Why us, Portfolio, Testimonials, FAQ)." },
+      "display-md": { "displayName": "Display M", "purpose": "Hero h1 on mobile." },
+      "quote": { "displayName": "Lead Quote", "purpose": "The single lead testimonial at lg, weight 500." },
+      "service-title": { "displayName": "Service Title", "purpose": "Service h3 from sm." },
+      "title": { "displayName": "Title", "purpose": "Service example caption from sm." },
+      "title-sm": { "displayName": "Title Small", "purpose": "Reason titles, FAQ questions, sign-off." },
+      "body-lg": { "displayName": "Body Large", "purpose": "Section leads and taglines from sm." },
+      "body": { "displayName": "Body", "purpose": "Mobile leads, FAQ answers, secondary quotes." },
+      "body-sm": { "displayName": "Body 15", "purpose": "Example rows, reason descriptions, perks." },
+      "caption": { "displayName": "Caption", "purpose": "Example keys, Typical work line, client strip, facts, attributions." },
+      "mono": { "displayName": "Mono", "purpose": "Hero log rows, timestamps, status, facts-line numerals only." }
+    },
+    "shadows": [
+      { "name": "log-panel", "value": "0 24px 60px -32px oklch(0% 0 0 / 0.7)", "purpose": "The one soft shadow, under the hero log panel only." },
+      { "name": "glow-brand (banned on homepage)", "value": "0 0 40px color-mix(in oklab, var(--brand) 30%, transparent)", "purpose": "Still in the token sheet for subpages; never inside .ycb-home or the homepage header." }
+    ],
+    "focus": [
+      { "name": "focus-ring", "value": "outline: 2px solid var(--focus-ring); outline-offset: 3px", "purpose": "Every link and button in the header and .ycb-home." }
+    ],
+    "motion": [
+      { "name": "log-flash", "value": "1.6s cubic-bezier(0.16, 1, 0.3, 1), delay 400ms + 550ms per row, secondary at 22% to transparent, no fill-mode", "purpose": "The one orchestrated moment: hero log rows flash once in sequence." },
+      { "name": "state-transition", "value": "150ms ease", "purpose": "Colour, background and border changes on links, buttons and structural elements." },
+      { "name": "carousel-dot", "value": "200ms", "purpose": "Active portfolio dot widens to a 20px brand pill." },
+      { "name": "reduced-motion", "value": "animation: none", "purpose": "Log flash removed; everything is visible by default." }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px" },
+      { "name": "md", "value": "768px", "note": "Desktop nav and header CTA appear." },
+      { "name": "lg", "value": "1024px", "note": "Story + artifact and 5fr/7fr splits engage; service rows alternate sides." },
+      { "name": "xl", "value": "1280px", "note": "Hero h1 reaches display-xl." }
+    ]
+  },
+  "components": [
+    {
+      "name": "Hero Primary Pill",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one filled action per view, on a brand island: brand-light pill with a brand-lighter hairline, hovering to secondary. No glow.",
+      "html": "<a class=\"ds-btn-primary\" href=\"#contact\">Start Your Project <svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/></svg></a>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; gap: 0.5rem; height: 3rem; padding: 0 1.5rem; border-radius: 9999px; border: 1px solid var(--brand-lighter); background: var(--brand-light); color: var(--brand-fg); font: 600 1rem/1 Geist, system-ui, sans-serif; text-decoration: none; transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease; } .ds-btn-primary:hover { background: var(--secondary); color: var(--secondary-fg); border-color: var(--secondary); } .ds-btn-primary:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 3px; }"
+    },
+    {
+      "name": "Quiet Header CTA",
+      "kind": "button",
+      "refersTo": "header-cta-quiet",
+      "description": "Outlined header pill used when the hero carries the primary CTA (Header quietCta).",
+      "html": "<a class=\"ds-btn-quiet\" href=\"#contact\">Get a quote <svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/></svg></a>",
+      "css": ".ds-btn-quiet { display: inline-flex; align-items: center; gap: 0.5rem; height: 2.5rem; padding: 0 1.25rem; border-radius: 9999px; border: 1px solid var(--line); background: transparent; color: var(--fg-primary); font: 600 0.875rem/1 Geist, system-ui, sans-serif; text-decoration: none; transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease; } .ds-btn-quiet:hover { background: var(--secondary); color: var(--secondary-fg); border-color: var(--secondary); } .ds-btn-quiet:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 3px; }"
+    },
+    {
+      "name": "Header Nav",
+      "kind": "nav",
+      "description": "Muted nav items that brighten on a secondary/15 tint.",
+      "html": "<nav class=\"ds-nav\"><a href=\"#why-us\">Why me?</a><a href=\"#services\">Services</a><a href=\"#portfolio\">Work</a><a href=\"#contact\">Contact</a></nav>",
+      "css": ".ds-nav { display: flex; gap: 0.25rem; } .ds-nav a { padding: 0.5rem 1rem; border-radius: 10px; color: var(--fg-muted); font: 400 0.875rem/1.4 Geist, system-ui, sans-serif; text-decoration: none; transition: background-color 150ms ease, color 150ms ease; } .ds-nav a:hover { color: var(--fg-primary); background: color-mix(in oklab, var(--secondary) 15%, transparent); } .ds-nav a:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 3px; }"
+    },
+    {
+      "name": "Form Field",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "ContactForm field: surface fill, line border, 10px radius, focus-ring border and ring.",
+      "html": "<input class=\"ds-input\" type=\"text\" placeholder=\"John Smith\" />",
+      "css": ".ds-input { width: 100%; padding: 0.75rem 1rem; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); color: var(--fg-primary); font: 400 1rem/1.5 Geist, system-ui, sans-serif; transition: border-color 150ms ease, box-shadow 150ms ease; } .ds-input::placeholder { color: var(--fg-muted); } .ds-input:focus-visible { outline: none; border-color: var(--focus-ring); box-shadow: 0 0 0 3px color-mix(in oklab, var(--focus-ring) 40%, transparent); }"
+    },
+    {
+      "name": "Mono Log Panel",
+      "kind": "custom",
+      "refersTo": "log-panel",
+      "description": "Signature: framed brand-dark panel with a sans caption, mono timestamped rows that flash once in sequence.",
+      "html": "<figure class=\"ds-log\"><figcaption><span>Example: one night at a small webshop</span><span class=\"ds-log-status\"><i></i>Running</span></figcaption><ol><li style=\"--d:400ms\"><time>21:00</time><span>The shop closes. Orders keep coming in online.</span></li><li style=\"--d:950ms\"><time>23:15</time><span>Today's 38 orders are copied into the invoicing tool.</span></li><li style=\"--d:1500ms\" class=\"last\"><time>07:30</time><span>You open one summary.</span></li></ol></figure>",
+      "css": ".ds-log { margin: 0; border-radius: 18px; border: 1px solid color-mix(in oklab, var(--brand-light) 60%, transparent); background: var(--brand-dark); overflow: hidden; box-shadow: 0 24px 60px -32px oklch(0% 0 0 / 0.7); } .ds-log figcaption { display: flex; justify-content: space-between; gap: 1rem; padding: 0.75rem 1.25rem; border-bottom: 1px solid color-mix(in oklab, var(--brand-light) 60%, transparent); color: var(--complementary-light); font: 400 0.875rem/1.5 Geist, system-ui, sans-serif; } .ds-log-status { display: flex; align-items: center; gap: 0.5rem; font: 400 0.75rem/1 'Geist Mono', ui-monospace, monospace; color: var(--complementary-lighter); } .ds-log-status i { width: 0.5rem; height: 0.5rem; border-radius: 9999px; background: var(--accent-lighter); } .ds-log ol { list-style: none; margin: 0; padding: 0.75rem; font: 400 0.875rem/1.625 'Geist Mono', ui-monospace, monospace; } .ds-log li { display: grid; grid-template-columns: 3.5rem 1fr; gap: 0.75rem; padding: 0.625rem 0.75rem; border-radius: 10px; color: var(--complementary-lighter); animation: ds-log-flash 1.6s cubic-bezier(0.16, 1, 0.3, 1) var(--d, 0ms); } .ds-log li.last { color: var(--brand-fg); } .ds-log time { color: var(--complementary); font-variant-numeric: tabular-nums; } @keyframes ds-log-flash { 0%, 20% { background-color: color-mix(in oklab, var(--secondary) 22%, transparent); } 100% { background-color: transparent; } } @media (prefers-reduced-motion: reduce) { .ds-log li { animation: none; } }"
+    },
+    {
+      "name": "Hand-drawn Underline",
+      "kind": "custom",
+      "description": "One accent-lighter SVG stroke under the hero's key phrase. Used once.",
+      "html": "<h1 class=\"ds-h1\">Keep working <span class=\"ds-ul\">after you close.<svg viewBox=\"0 0 200 12\" preserveAspectRatio=\"none\" aria-hidden=\"true\"><path d=\"M2 9C38 4 76 2.5 116 5.5S176 10 198 3.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3.5\" stroke-linecap=\"round\" vector-effect=\"non-scaling-stroke\"/></svg></span></h1>",
+      "css": ".ds-h1 { margin: 0; color: var(--brand-fg); font: 600 3rem/1.05 Geist, system-ui, sans-serif; letter-spacing: -0.04em; } .ds-ul { position: relative; display: inline-block; } .ds-ul svg { position: absolute; left: 0; bottom: -0.12em; width: 100%; height: 0.22em; overflow: visible; color: var(--accent-lighter); }"
+    },
+    {
+      "name": "Facts Line",
+      "kind": "custom",
+      "description": "Sans sentence on the brand island; only the numerals switch to mono.",
+      "html": "<p class=\"ds-facts\"><span>50+</span> projects shipped · <span>10+</span> years of experience · Reply within <span>48</span> hours</p>",
+      "css": ".ds-facts { margin: 0; color: var(--complementary-light); font: 400 0.875rem/1.5 Geist, system-ui, sans-serif; } .ds-facts span { font: 400 13px/1 'Geist Mono', ui-monospace, monospace; font-variant-numeric: tabular-nums; color: var(--brand-fg); }"
+    },
+    {
+      "name": "Service Example Panel (Ledger form)",
+      "kind": "card",
+      "refersTo": "service-example",
+      "description": "Framed example with an inline caption (dot + 'Example project:' + title). Flow, PageList, Timeline and Ledger share this frame and caption.",
+      "html": "<figure class=\"ds-example\"><figcaption><i></i><span><em>Example project: </em>A custom quotation portal</span></figcaption><dl><div><dt>Input</dt><dd>Your client picks options and quantities</dd></div><div><dt>Output</dt><dd>A priced PDF quote in seconds</dd></div><div><dt>Back office</dt><dd>Your team approves and tracks every quote</dd></div></dl></figure>",
+      "css": ".ds-example { margin: 0; padding: 1.75rem; border-radius: 18px; border: 1px solid var(--line); background: var(--surface); } .ds-example figcaption { display: flex; align-items: baseline; gap: 0.625rem; color: var(--fg-primary); font: 600 1.25rem/1.3 Geist, system-ui, sans-serif; letter-spacing: -0.02em; } .ds-example figcaption i { width: 0.375rem; height: 0.375rem; flex-shrink: 0; border-radius: 9999px; background: var(--accent-lighter); transform: translateY(-0.2em); } .ds-example em { font-style: normal; font-weight: 400; color: var(--fg-muted); } .ds-example dl { margin: 1.5rem 0 0; } .ds-example dl div { display: grid; grid-template-columns: 8rem 1fr; gap: 1rem; padding: 0.75rem 0; border-top: 1px solid var(--line); font: 400 15px/1.5rem Geist, system-ui, sans-serif; } .ds-example dt { font-weight: 500; color: var(--fg-muted); } .ds-example dd { margin: 0; color: var(--fg-secondary); }"
+    },
+    {
+      "name": "Light Quote Band",
+      "kind": "custom",
+      "refersTo": "quote-band",
+      "description": "The one light band: complementary-lighter ground, lead quote at 2.5rem/500, attribution in brand.",
+      "html": "<section class=\"ds-quotes\"><blockquote>“We worked together for 4.5 years.”</blockquote><p class=\"ds-quotes-by\"><b>Ferenc</b> · CIO, Magyar Közút</p></section>",
+      "css": ".ds-quotes { padding: 3rem 2rem; background: var(--complementary-lighter); color: var(--complementary-fg); } .ds-quotes blockquote { margin: 0; font: 500 2.5rem/1.3 Geist, system-ui, sans-serif; letter-spacing: -0.025em; max-width: 52rem; } .ds-quotes-by { margin: 1.5rem 0 0; color: var(--brand); font: 400 1rem/1.5 Geist, system-ui, sans-serif; } .ds-quotes-by b { font-weight: 600; color: var(--complementary-fg); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "Developer precision, human voice",
+    "overview": "A restrained navy system anchored on the logo blue: the page ground is the brand-hue navy ladder, the hero and closing bands are brand islands on brand-darker, and a single light band on complementary-lighter carries client voices. Depth comes from hairlines, not shadows; content sits in rows, not card grids.\n\nThe four references in design-references/ (Resend 40, Linear 30, Framer 20, Clay 10) are read for discipline, never for visuals. YCB brand rules win every conflict. Colour is allocated about 60% brand, 30% complementary, 10% accent; contrast carries muted and disabled states; secondary carries hover, active and focus.",
+    "keyCharacteristics": [
+      "Navy ladder ground with brand-darker islands and one complementary-lighter quote band.",
+      "Hairline rows instead of cards; one soft shadow under the hero log panel.",
+      "Geist 600 display at -0.04em; Geist Mono only for the log and facts numerals.",
+      "Olive accent-lighter in dots and one hand-drawn underline, never as a surface.",
+      "CTAs hover to solid secondary; no glow, no gradient text on the homepage.",
+      "2px focus-ring outline at 3px offset on every header and homepage control."
+    ],
+    "rules": [
+      { "name": "The Visible Focus Rule", "body": "Keyboard focus is a 2px solid focus-ring outline at 3px offset on every link and button in the header and inside .ycb-home. Never removed, never colour-only.", "section": "colors" },
+      { "name": "The Sans-For-Readers Rule", "body": "Mono appears only where a machine would print it: the hero log, its timestamps and status, and the numerals in the facts line. The service examples are set in sans even though they show technical work.", "section": "typography" },
+      { "name": "The One Moment Rule", "body": "Motion is sparse and structural: the hero log rows flash once in sequence, plus 150ms state transitions and the 200ms carousel-dot widen. Everything is visible by default; the flash is removed under prefers-reduced-motion.", "section": "motion" },
+      { "name": "The One Stroke Rule", "body": "One hand-drawn detail: an accent-lighter SVG underline under the hero's key phrase. Not a font effect, not repeated elsewhere.", "section": "typography" }
+    ],
+    "dos": [],
+    "donts": [
+      "No gradient text, glowing blobs, glows (`shadow-glow-brand-*`) or floating badges on the homepage. `shadow-glow-brand-soft`, `shadow-glow-brand`, `shadow-glow-brand-strong` and `.gradient-text` still exist in `globals.css` for subpages; they are banned inside `.ycb-home` and the homepage header.",
+      "No eyebrow/kicker labels above headings; no section numbers. Captions that name an object (the example caption) sit inline in that object's title.",
+      "No repeated card grids; no icon-tile-plus-heading cards.",
+      "No mono outside technical detail; no uppercase tracked labels.",
+      "No literal colours; no `accent` as a surface or for body text.",
+      "No filled header CTA competing with the hero CTA: use `quietCta` on any page whose hero carries the primary action.",
+      "No invented claims: example data is labelled as an example; stats need owner confirmation."
+    ]
+  }
+}

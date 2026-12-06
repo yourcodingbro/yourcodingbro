@@ -1,70 +1,45 @@
 ﻿import { getTranslations } from "next-intl/server";
-import Section, { SectionProps } from "@/lib/components/atoms/Section";
-import Container from "@/lib/components/atoms/Container";
-import Reveal from "@/lib/components/atoms/Reveal";
 import {
   Accordion,
   AccordionContent,
   AccordionItem,
   AccordionTrigger,
-} from "@/lib/components/ui/accordion";
-import { SLOW_STAGGER_REVEAL_DELAY } from "@/config";
+  Container,
+} from "@yourcodingbro/components";
 
-export type FAQProps = SectionProps;
-
-export default async function FAQ({ ...props }: FAQProps) {
+export default async function FAQ() {
   const t = await getTranslations("pages.homepage.faq");
   const items = t.raw("items") as { question: string; answer: string }[];
 
   return (
-    <Section id="faq" {...props}>
-      <Container>
-        <Reveal className="text-center mb-8 sm:mb-14">
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-fg mb-4 tracking-tight">
+    <section id="faq" className="py-24 sm:py-28">
+      <Container className="max-w-6xl grid grid-cols-1 lg:grid-cols-[5fr_7fr] gap-10 lg:gap-16 items-start">
+        <div>
+          <h2 className="font-semibold text-fg-primary text-4xl sm:text-5xl tracking-[-0.04em] leading-[1.05]">
             {t("title")}
-            <span className="gradient-text">{t("titleHighlight")}</span>
           </h2>
-          <p className="text-fg-3 max-w-2xl mx-auto text-base sm:text-lg">
+          <p className="mt-5 text-base sm:text-lg leading-relaxed text-fg-secondary max-w-[46ch]">
             {t("description")}
           </p>
-        </Reveal>
+        </div>
 
-        <Accordion>
-          <div className="flex flex-col md:flex-row gap-3 md:gap-4">
-            {[
-              items.slice(0, Math.ceil(items.length / 2)),
-              items.slice(Math.ceil(items.length / 2)),
-            ].map((col, colIdx) => (
-              <div
-                key={`faq-col-${colIdx}`}
-                className="flex flex-col gap-3 md:gap-4 flex-1"
-              >
-                {col.map((item, rowIdx) => {
-                  const idx = colIdx + rowIdx * 2;
-                  return (
-                    <Reveal
-                      key={`faq-row-${idx}`}
-                      delay={(idx + 1) * SLOW_STAGGER_REVEAL_DELAY}
-                    >
-                      <AccordionItem
-                        value={`faq-item-${idx}`}
-                        className="gradient-border rounded-lg px-6 border-0"
-                      >
-                        <AccordionTrigger className="text-left text-sm sm:text-base font-medium text-fg hover:no-underline py-3 gap-4">
-                          {item.question}
-                        </AccordionTrigger>
-                        <AccordionContent className="text-fg-3 text-sm leading-relaxed pb-3">
-                          {item.answer}
-                        </AccordionContent>
-                      </AccordionItem>
-                    </Reveal>
-                  );
-                })}
-              </div>
-            ))}
-          </div>
+        <Accordion type="single" collapsible className="rounded-2xl border border-line bg-surface overflow-hidden">
+          {items.map((item, idx) => (
+            <AccordionItem
+              key={item.question}
+              value={`faq-item-${idx}`}
+              className="border-line data-open:bg-secondary/10"
+            >
+              <AccordionTrigger className="px-5 py-5 gap-4 text-left text-base sm:text-lg font-medium tracking-[-0.015em] text-fg-primary hover:no-underline hover:bg-secondary-light hover:text-secondary-fg active:bg-secondary transition-colors">
+                {item.question}
+              </AccordionTrigger>
+              <AccordionContent className="px-1 pb-5 text-base leading-relaxed text-fg-secondary max-w-[65ch]">
+                {item.answer}
+              </AccordionContent>
+            </AccordionItem>
+          ))}
         </Accordion>
       </Container>
-    </Section>
+    </section>
   );
 }

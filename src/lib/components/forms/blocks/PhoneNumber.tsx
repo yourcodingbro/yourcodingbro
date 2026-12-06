@@ -14,22 +14,28 @@ import {
 import { cn, detectLocale } from "@/lib/utils";
 
 const fieldClass =
-  "h-auto px-4 py-3 bg-surface border-line text-fg placeholder:text-fg-4 focus-visible:border-brand focus-visible:ring-brand/30 rounded-lg";
+  "h-auto px-4 py-3 bg-surface border-fg-muted text-fg-primary placeholder:text-fg-muted focus-visible:border-ring focus-visible:ring-ring/40 rounded-lg";
 
 type Country = (typeof allCountries)[number];
 
 export type PhoneNumberProps = {
   value: string;
+  /** id for the number input, so a <label htmlFor> can name it. */
+  id?: string;
+  /** ISO2 country shown first. Pass a server-stable value (e.g. from the locale) to avoid a hydration mismatch. */
+  defaultCountry?: string;
   placeholder?: string;
   onChange?: (value: string) => void;
 };
 
 export default function PhoneNumber({
   value,
+  id,
   onChange,
+  defaultCountry,
   placeholder = "Phone number",
 }: PhoneNumberProps) {
-  const detected = detectLocale("us");
+  const detected = defaultCountry ?? detectLocale("us");
   const exists = allCountries.some((c) => c.iso2 === detected);
   const defaultIso2 = exists ? detected : "us";
 
@@ -89,6 +95,7 @@ export default function PhoneNumber({
         </SelectContent>
       </Select>
       <Input
+        id={id}
         type="tel"
         value={number}
         onChange={(e) => {

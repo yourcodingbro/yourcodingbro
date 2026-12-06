@@ -4,6 +4,8 @@ export type Navigation = {
 
 export type NavigationItem = {
   href: string;
+  /** Same-page anchor used instead of href on the homepage. */
+  homeHref?: string;
   labelKey: string;
   ariaKey?: string;
 };

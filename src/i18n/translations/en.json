@@ -2,7 +2,7 @@
   "globals": {
     "header": {
       "navLinks": {
-        "whyUs": "Why me?",
+        "whyUs": "About",
         "services": "Services",
         "work": "Work",
         "testimonials": "Testimonials",
@@ -13,7 +13,7 @@
       "languageLabel": "Language"
     },
     "footer": {
-      "description": "Your dedicated development partner. Clean code, fast delivery, real results.",
+      "description": "I build websites, webshops, automations and web apps for small businesses, and you work with me directly.",
       "servicesTitle": "Services",
       "contactTitle": "Contact",
       "startProject": "Start a project",
@@ -55,85 +55,32 @@
   "pages": {
     "homepage": {
       "seo": {
-        "title": "YourCodingBro — Expert Dev, Fast Delivery",
-        "description": "Clean code, on-time delivery, and real results. Your dedicated development partner for web apps, automation, and MVPs.",
+        "title": "YourCodingBro — Websites, webshops and automations for small businesses",
+        "description": "I'm Viktor, an independent developer. I build websites, webshops, automations and custom web apps for small and medium-sized businesses, and you work with me directly.",
         "ogLocale": "en_US",
         "keywords": "freelance developer, web development, Next.js developer, full-stack developer, automation, MVP development, React developer, TypeScript, SaaS development, web app developer"
       },
-      "sectionDividers": {
-        "whyUs": "What you actually get",
-        "results": "Shipped projects",
-        "faq": "Got questions?"
-      },
       "hero": {
-        "badge": "Available for new projects",
-        "title": "Your search ends",
-        "titleHighlight": "here.",
-        "description": "Expert full-stack development that ships clean, scalable code — on time, every time. From MVP to production, I'm your dedicated coding partner.",
-        "stats": [
-          { "value": "50+", "label": "Projects shipped" },
-          { "value": "100%", "label": "On-time delivery" },
-          { "value": "5.0★", "label": "Client rating" }
-        ],
-        "ctaPrimary": "Start Your Project",
-        "ctaSecondary": "See My Services",
-        "scroll": "Scroll"
-      },
-      "valueProp": {
-        "title": "Every detail ",
-        "titleHighlight": "handled with care",
-        "description": "From idea to deployment — I handle the hard parts so you can focus on growing your business.",
-        "values": [
+        "title": "<line>Let customers find you <mark>more easily</mark>.</line> <line>Spend less time on manual work.</line>",
+        "support": "I build websites and webshops for small businesses. If you need a better way to handle orders, data or day-to-day tasks, I automate the repetitive steps or build a custom tool for the job.",
+        "note": "The first conversation is informal. Just tell me what you'd like to change.",
+        "linksLabel": "Services",
+        "links": [
           {
-            "title": "Fast Delivery",
-            "description": "No endless meetings or scope creep. I move fast, communicate clearly, and get your product shipped."
+            "id": "automation",
+            "label": "Automation"
           },
           {
-            "title": "Clean Code",
-            "description": "TypeScript-first, well-tested, and documented. Code you can maintain and scale confidently."
+            "id": "website",
+            "label": "Website"
           },
           {
-            "title": "Mobile-First",
-            "description": "Every pixel is designed for mobile first, then refined for desktop. Pixel-perfect across all screen sizes."
+            "id": "ecommerce",
+            "label": "Webshop"
           },
           {
-            "title": "Secure by Default",
-            "description": "Auth, input validation, OWASP best practices, and secure deployments baked in from day one."
-          },
-          {
-            "title": "Scalable Architecture",
-            "description": "Designed to grow with you. From side project to Series A traffic — built to handle it."
-          },
-          {
-            "title": "Clear Communication",
-            "description": "Daily updates, async-friendly, timezone-aware. You always know what's happening with your project."
-          }
-        ]
-      },
-      "whyUs": {
-        "title": "The developer who ",
-        "titleHighlight": "actually delivers.",
-        "description": "There are thousands of developers available. Here's why founders keep coming back — and referring their friends.",
-        "reasons": [
-          {
-            "number": "01",
-            "title": "No freelancer roulette",
-            "description": "You get one dedicated developer who owns your project start to finish — not a rotating cast of contractors or an account manager forwarding your requests."
-          },
-          {
-            "number": "02",
-            "title": "Async-first, always available",
-            "description": "I work across timezones and communicate clearly in writing. No scheduling hell — just fast, reliable responses and daily progress updates."
-          },
-          {
-            "number": "03",
-            "title": "You own everything",
-            "description": "Full IP transfer, clean git history, documented code. When we're done you can hand it to any developer and they'll understand it immediately."
-          },
-          {
-            "number": "04",
-            "title": "Honest scoping, no surprises",
-            "description": "I'll tell you upfront what's realistic in your budget and timeline. No lowball estimates to win the deal, no scope creep invoices later."
+            "id": "custom",
+            "label": "Custom development"
           }
         ]
       },
@@ -185,84 +132,190 @@
           }
         ],
         "seeMore": "See more",
-        "showLess": "Show less"
+        "showLess": "Show less",
+        "homeTitle": "Four ways I can help",
+        "homeDescription": "Pick the one you need, or combine them. You work with me directly, and the code is yours when it's done.",
+        "homeItems": [
+          {
+            "id": "automation",
+            "title": "Business process automation",
+            "description": "I connect the tools you already use and automate the repetitive steps, with AI where it helps, so nobody has to retype orders, invoices and reports.",
+            "example": {
+              "title": "Contact emails from Shopify stores",
+              "body": "I built a tool that looks through Shopify webshops for the contact email addresses they list publicly. It saves the results to Excel, with each website address next to its email address. That way nobody has to open the sites one by one and copy the details into a spreadsheet by hand.",
+              "note": "A personal project, not client work",
+              "rows": [
+                [
+                  "Check the webshops",
+                  "The tool works through a given list of Shopify stores"
+                ],
+                [
+                  "Collect email addresses",
+                  "It picks up the contact emails each store lists publicly"
+                ],
+                [
+                  "Save to Excel",
+                  "Each website address goes in one row with its email"
+                ]
+              ]
+            }
+          },
+          {
+            "id": "website",
+            "title": "Website development",
+            "description": "Company websites, portfolios and blogs for small and medium-sized businesses, built to be found in search. You change the text and images yourself, without calling a developer for every edit.",
+            "example": {
+              "title": "A website you edit yourself",
+              "rows": [
+                [
+                  "Pages",
+                  "Home, services, references, contact"
+                ],
+                [
+                  "Editing",
+                  "You or your team, in a simple editor"
+                ],
+                [
+                  "Launch",
+                  "Search-ready, on your own domain"
+                ]
+              ]
+            }
+          },
+          {
+            "id": "ecommerce",
+            "title": "Ecommerce development",
+            "description": "Online stores built around how you sell, from catalogue to checkout, preorders included. Invoicing, stock and shipping connect to the tools you already use.",
+            "example": {
+              "title": "A preorder storefront",
+              "rows": [
+                [
+                  "Product",
+                  "Ships in March, reserve yours now"
+                ],
+                [
+                  "Checkout",
+                  "Card payment with the preorder terms in view"
+                ],
+                [
+                  "Fulfilment",
+                  "Orders wait until the stock arrives"
+                ]
+              ]
+            }
+          },
+          {
+            "id": "custom",
+            "title": "Custom web app development",
+            "description": "For when off-the-shelf tools don't fit: the first version of your own software product, a marketplace, a course platform, an internal tool or software that runs on your own hardware.",
+            "example": {
+              "title": "A course platform (LMS)",
+              "rows": [
+                [
+                  "Students",
+                  "Sign up, pay and follow the lessons"
+                ],
+                [
+                  "Teachers",
+                  "Upload courses and see each student's progress"
+                ],
+                [
+                  "First release",
+                  "Typically live in 4–6 weeks, then grows with you"
+                ]
+              ]
+            }
+          }
+        ]
       },
       "portfolio": {
         "title": "Proof is ",
         "titleHighlight": "in the results.",
         "description": "Real products, shipped for real clients — browse the work",
-        "error": "Could not load projects. Please try again later.",
+        "error": "I couldn't load the projects just now.",
         "goToSlide": "Go to slide {number}"
       },
       "socialProof": {
         "title": "Hear it from ",
         "titleHighlight": "the clients",
         "description": "Don't just take my word for it — here's what they say",
-        "stats": [
-          { "value": "50+", "label": "Projects Shipped" },
-          { "value": "30+", "label": "Happy Clients" },
-          { "value": "10+", "label": "Years of Experience" },
-          { "value": "4 weeks", "label": "Avg. MVP Time" }
-        ],
         "testimonials": [
-          {
-            "quote": "We worked together for 4,5 years. During this time, he showcased incredible dedication to his tasks and willingness to grow as a developer. His work ethic and positive attitude make him a valuable asset to any project. I'd highly recommend him.",
-            "author": "Ferenc",
-            "role": "CIO, Magyar Közút",
-            "avatar": "F",
-            "stars": 5
-          },
           {
             "quote": "Brilliant, unlike most of the responses to this job, Viktor understood the need and was able to get it done very quickly… went above and beyond and provided additional options as well!",
             "author": "Mike",
             "role": "Founder, DBCode",
             "avatar": "M",
-            "stars": 5
+            "stars": 5,
+            "isTranslated": false
+          },
+          {
+            "quote": "We worked together for 4.5 years. During this time, he showcased incredible dedication to his tasks and willingness to grow as a developer. His work ethic and positive attitude make him a valuable asset to any project. I'd highly recommend him.",
+            "author": "Ferenc",
+            "role": "CIO, Magyar Közút",
+            "avatar": "F",
+            "stars": 5,
+            "isTranslated": false
           },
           {
             "quote": "Viktor is an excellent professional frontend, backend and graphic designer with high resilience, reliability and great expertise in high level web based programming. He has huge autonomy and creativity carrying out the defined tasks in time or even before.",
             "author": "András",
             "role": "CEO, Etheron Systems",
             "avatar": "A",
-            "stars": 5
+            "stars": 5,
+            "isTranslated": false
           },
           {
             "quote": "Viktor has been an exceptional mentor, teaching me best practices in front-end development. His expertise in designing and implementing responsive interfaces was invaluable. He also guided me through peer programming and code reviews to meet high quality standards. I highly recommend him as a knowledgeable and dedicated professional!",
             "author": "Enikő",
             "role": "Frontend Developer",
             "avatar": "E",
-            "stars": 5
+            "stars": 5,
+            "kind": "mentorship",
+            "isTranslated": false
           }
-        ]
+        ],
+        "homeTitle": "What my clients say",
+        "homeDescription": "Three clients I've worked with.",
+        "ctaLead": "If this sounds like what you need, the first step is a short chat.",
+        "translatedLabel": "Translation"
+      },
+      "work": {
+        "title": "Selected work",
+        "description": "Three real client projects, each a different kind of work.",
+        "allWork": "All work",
+        "visit": "Visit {host}",
+        "newTab": "(opens in a new tab)",
+        "imageAlt": {
+          "4880cee2-fc96-451a-ac57-9ab72b104574": "Sugár Mozi’s booking pages on a desktop screen and on phones."
+        }
       },
       "faq": {
-        "title": "You're probably ",
-        "titleHighlight": "thinking...",
-        "description": "Straightforward answers to the questions and concerns clients usually have",
+        "title": "Before you ask",
+        "description": "Answers to what people usually ask before the first call.",
         "items": [
           {
-            "question": "\"Custom software is way out of my budget\"",
-            "answer": "Not every project requires a large budget. The cost depends on your goals, the complexity, and the scope of the work. If a full solution isn't the right fit today, we can often start with a smaller, high-impact first step and expand it over time."
+            "question": "“Custom software is way out of my budget”",
+            "answer": "Not every project needs a large budget. The price depends on what you need, how complex it is and how much there is to build. If the full version doesn't fit your budget today, I can often start with a smaller first step that's useful on its own and add to it later."
           },
           {
-            "question": "\"I don't want to wait months\"",
-            "answer": "Neither do I. Small and medium-sized projects can often be delivered within weeks rather than months. During our first conversation, I'll give you a realistic timeline so you'll know exactly what to expect."
+            "question": "“I don't want to wait months”",
+            "answer": "Neither do I. Small and medium-sized projects are often done within weeks. After the first conversation you get a written proposal with a realistic timeline, so you know what to expect before anything is signed."
           },
           {
-            "question": "\"I only have an idea\"",
-            "answer": "You don't need a complete specification before reaching out. Many successful projects begin with just an idea. I'll help you clarify the requirements, define the scope, and choose the right technical approach before any development starts."
+            "question": "“I only have an idea”",
+            "answer": "You don't need a specification to get in touch. Many projects start as an idea. Before any development starts, I help you decide what to build, what's in scope and which technical approach fits."
           },
           {
-            "question": "\"I don't want to commit right from the start\"",
-            "answer": "You don't have to. Our initial conversation is simply about understanding your project, answering your questions, and seeing whether we're a good fit to work together. There's no obligation to move forward."
+            "question": "“I don't want to commit right from the start”",
+            "answer": "You don't have to. The first conversation is for understanding your project, answering your questions and seeing whether we're a good fit. Nothing is signed until you accept a proposal."
           },
           {
-            "question": "\"I already have an existing project\"",
-            "answer": "That's not a problem. I can join existing projects, work alongside your current team, fix issues, implement new features, or modernize legacy code. You don't need to start over to benefit from my expertise."
+            "question": "“I already have an existing project”",
+            "answer": "That's fine. I can pick up an existing codebase, work alongside your current team, fix bugs, add features or modernise older code. You don't have to start over."
           },
           {
-            "question": "\"What if something breaks after launch?\"",
-            "answer": "Launching your project isn't the end of our collaboration. I offer post-launch support to fix issues, make improvements, and help your application evolve as your business grows. Whether it's a quick bug fix or a new feature, you won't be left on your own."
+            "question": "“Can I still reach you after handover?”",
+            "answer": "Yes, you can still reach me after handover. If you need regular support, we can agree on a monthly allowance. If you want a new feature later, you can also ask for a separate quote."
           }
         ]
       },
@@ -277,8 +330,16 @@
             "icon": "⚡",
             "text": "Response within {hours} hours"
           },
-          { "id": "scope", "icon": "📋", "text": "Free project scoping call" },
-          { "id": "nda", "icon": "🔒", "text": "NDA available on request" },
+          {
+            "id": "scope",
+            "icon": "📋",
+            "text": "Free, no-obligation intro call"
+          },
+          {
+            "id": "nda",
+            "icon": "🔒",
+            "text": "NDA available on request"
+          },
           {
             "id": "availability",
             "icon": "🚀",
@@ -291,33 +352,44 @@
           "sendAnother": "Send another message"
         },
         "rateLimited": {
-          "title": "Slow down a bit",
-          "defaultMessage": "Too many messages. Please try again later.",
+          "title": "Give it a few minutes",
+          "defaultMessage": "You've sent several messages in a short time. Please try again in a few minutes.",
           "backToForm": "Back to form"
         },
         "form": {
           "name": {
-            "label": "Your Name",
+            "label": "Your name",
             "placeholder": "John Smith"
           },
           "email": {
-            "label": "Email Address",
+            "label": "Email",
             "placeholder": "john@company.com"
           },
           "budget": {
-            "label": "Budget Range",
-            "placeholder": "Select budget range",
+            "label": "Budget (optional)",
+            "placeholder": "Pick a range",
             "options": [
-              { "value": "under-1k", "label": "Under 1,000 EUR" },
-              { "value": "1k-5k", "label": "1,000 – 5,000 EUR" },
-              { "value": "5k-25k", "label": "5,000 – 25,000 EUR" },
-              { "value": "25k-plus", "label": "Over 25,000 EUR" },
-              { "value": "not-sure", "label": "Not sure" }
+              {
+                "value": "under-500k-huf",
+                "label": "Under 1,250 EUR"
+              },
+              {
+                "value": "500k-2500k-huf",
+                "label": "1,250 – 6,250 EUR"
+              },
+              {
+                "value": "2500k-10m-huf",
+                "label": "6,250 – 25,000 EUR"
+              },
+              {
+                "value": "10m-plus-huf",
+                "label": "Over 25,000 EUR"
+              }
             ]
           },
           "message": {
-            "label": "Tell me about your project",
-            "placeholder": "I'm building a SaaS app..."
+            "label": "What do you need help with?",
+            "placeholder": "For example: a webshop for our bakery with online preorders"
           },
           "phone": {
             "label": "Phone (optional)",
@@ -329,15 +401,98 @@
             "dragAndDrop": "or drag & drop"
           },
           "errors": {
-            "nameMin": "Name must be at least 2 characters",
+            "nameMin": "Please enter your name (at least 2 characters)",
             "emailInvalid": "Please enter a valid email address",
-            "budgetRequired": "Please select a budget range",
-            "messageMin": "Tell me a bit more — at least 100 characters",
+            "messageMin": "Tell me a little more (at least 20 characters)",
             "generic": "Something went wrong. Please try again or email me directly."
           },
-          "submit": "Send Message",
-          "sending": "Sending...",
-          "privacyNote": "No spam. No sales pressure. Just a conversation."
+          "submit": "Send message",
+          "sending": "Sending…",
+          "privacyNote": "Sending this doesn't commit you to anything.",
+          "details": {
+            "label": "More details",
+            "hint": "Phone, budget, attachment"
+          }
+        },
+        "homeTitle": "Tell me about your project",
+        "homeDescription": "Write a few lines about what you need. I'll reply to set up a short, no-obligation call."
+      },
+      "cta": "Let's talk about it",
+      "process": {
+        "title": "How I work with you",
+        "description": "From the first conversation to handover, you deal with me directly.",
+        "steps": [
+          {
+            "title": "An intro conversation",
+            "body": "A casual, no-obligation chat about what you need, to see if we're a good fit."
+          },
+          {
+            "title": "A proposal",
+            "body": "A written proposal with the scope, the price and a timeline, based on what we discussed."
+          },
+          {
+            "title": "A contract",
+            "body": "Once we both agree, we sign a simple contract and set a start date."
+          },
+          {
+            "title": "Development and delivery",
+            "body": "I build, show you progress as I go and hand over the finished work and the code. You can reach me directly the whole time."
+          }
+        ],
+        "timelinesTitle": "Typical timelines",
+        "timelines": [
+          [
+            "Small website or webshop",
+            "1–2 weeks"
+          ],
+          [
+            "Custom project, such as the first version of an app",
+            "4–6 weeks"
+          ]
+        ],
+        "timelinesNote": "Both depend on scope. You get a firm timeline in the proposal.",
+        "timelinesScale": "weeks"
+      }
+    },
+    "projects": {
+      "visit": "Visit the site",
+      "types": {
+        "App Development": "App development",
+        "Automation": "Automation",
+        "UI/UX Design": "Interface design",
+        "Optimization": "Speed optimisation",
+        "SaaS": "Subscription software",
+        "Integration": "Integration"
+      },
+      "status": {
+        "Live": "Live",
+        "Offline": "Offline",
+        "In Progress": "In progress"
+      },
+      "items": {
+        "4880cee2-fc96-451a-ac57-9ab72b104574": {
+          "title": "A cinema's ticket booking, rebuilt",
+          "description": "Sugár Mozi's ticket website ran on outdated technology that couldn't handle loyalty cards or barcode scanning. As lead front-end developer in a team of three, I rebuilt everything moviegoers use, from signing in to ordering tickets. Customers can now pick their seats on their phone before they pay, and the new site has handled the busier traffic since launch."
+        },
+        "1ac51529-6ee6-4915-9fda-0c8193f7a7a9": {
+          "title": "Speeding up a webshop",
+          "description": "Chocoflow's WooCommerce webshop took 15–20 seconds to load, which made browsing and buying almost impossible. I found what was slowing it down and changed how the shop stores and loads its pages. Pages now load in about 3 seconds, so customers can browse and check out without the long wait."
+        },
+        "b293e061-5725-4bb2-89a5-a21179918562": {
+          "title": "Adoption events for animal shelters",
+          "description": "BarkDate helps animal shelters find homes for their dogs through adoption events, and its platform needed a complete rebuild. I planned how the whole system fits together and built both the website and the system behind it. Shelters can now list their dogs and manage their events in one place, and visitors can browse the dogs and contact the shelters. Another developer later built the admin tools on this foundation."
+        },
+        "500de9e9-8911-4aa0-a58f-b21ac26c1aa3": {
+          "title": "Monitoring software for a smart power unit",
+          "description": "A smart power distribution unit, a device that supplies power to the equipment connected to it, needed software that shows what is happening inside it. I worked with the hardware engineer who handled the device's own communication. I built the part that collects its readings, the database that stores them and the screen that displays them. Users can follow the unit's electrical readings and status almost in real time."
+        },
+        "56219b28-ce9d-4c0f-983e-9d151f7ea4ff": {
+          "title": "A job-search app built on swiping",
+          "description": "Reelu is a new job-search app where candidates present themselves in a digital CV, candidates and jobs are matched by swiping, and every match can open a chat. As one of three developers, I built everything users see: sign-up, the CV builder, the swiping and the chat. Candidates and companies each get a clear path from their first visit to their first conversation."
+        },
+        "618b69a5-5382-4519-99c8-6c7856982839": {
+          "title": "Redesigning an online course platform",
+          "description": "Mentortools is an online course platform in active use, and its screens needed a redesign without interrupting the people using it. I'm reworking the screens users see so they're clearer and easier to use. I work closely with their back-end team, so each update goes live while the platform keeps running."
         }
       }
     }

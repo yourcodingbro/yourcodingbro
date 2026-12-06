@@ -5,14 +5,12 @@ import { routing } from "@/i18n/routing";
 import Header from "@/lib/layout/Header";
 import Footer from "@/lib/layout/Footer";
 import Hero from "@/lib/layout/sections/Hero";
-import ValueProp from "@/lib/layout/sections/ValueProp";
-import WhyUs from "@/lib/layout/sections/WhyUs";
 import Services from "@/lib/layout/sections/Services";
-import Portfolio from "@/lib/layout/sections/Portfolio";
+import Process from "@/lib/layout/sections/Process";
+import SelectedWork from "@/lib/layout/sections/SelectedWork";
 import SocialProof from "@/lib/layout/sections/SocialProof";
-import Contact from "@/lib/layout/sections/Contact";
+import HomeContact from "@/lib/layout/sections/HomeContact";
 import FAQ from "@/lib/layout/sections/FAQ";
-import SectionBadgeDivider from "@/lib/components/dividers/SectionBadgeDivider";
 import { BASE_URL } from "@/config";
 import {
   getPersonSchema,
@@ -87,10 +85,7 @@ export default async function Home({
   params: Promise<{ locale: string }>;
 }) {
   const { locale } = await params;
-  const [t, tFaq] = await Promise.all([
-    getTranslations({ locale, namespace: "pages.homepage.sectionDividers" }),
-    getTranslations({ locale, namespace: "pages.homepage.faq" }),
-  ]);
+  const tFaq = await getTranslations({ locale, namespace: "pages.homepage.faq" });
 
   const faqItems = tFaq.raw("items") as { question: string; answer: string }[];
 
@@ -131,19 +126,15 @@ export default async function Home({
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
       />
-      <Header />
-      <main>
+      <Header home />
+      <main className="ycb-home">
         <Hero />
-        <ValueProp depth="row" depthColor="via-violet/10" />
-        <SectionBadgeDivider>{t("whyUs")}</SectionBadgeDivider>
-        <WhyUs depth="circles" depthColor="bg-brand/10" />
-        <Services depth="row" depthColor="via-accent/5" />
-        <SectionBadgeDivider>{t("results")}</SectionBadgeDivider>
-        <Portfolio depth="circles" depthColor="bg-violet/15" />
-        <SocialProof depth="row" depthColor="via-brand/15" />
-        <SectionBadgeDivider>{t("faq")}</SectionBadgeDivider>
-        <FAQ depth="circles" depthColor="bg-violet/15" />
-        <Contact />
+        <Services />
+        <Process />
+        <SocialProof />
+        <SelectedWork />
+        <FAQ />
+        <HomeContact />
       </main>
       {process.env.CONTACT_EMAIL && (
         <Footer contactEmail={process.env.CONTACT_EMAIL} />

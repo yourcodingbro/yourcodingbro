@@ -25,7 +25,7 @@ export type FooterProps = {
 export default async function Footer({ contactEmail }: FooterProps) {
   const t = await getTranslations("globals.footer");
   const serviceItems = (await getTranslations("pages.homepage.services")).raw(
-    "items"
+    "homeItems"
   ) as { title: string }[];
   const serviceNames = serviceItems.map((item) => item.title);
 
@@ -38,14 +38,14 @@ export default async function Footer({ contactEmail }: FooterProps) {
             <div className="flex items-center gap-2.5 mb-4">
               <Logo full />
             </div>
-            <p className="max-w-xs text-sm leading-relaxed text-fg-4">
+            <p className="max-w-xs text-sm leading-relaxed text-fg-muted light:text-fg-secondary">
               {t("description")}
             </p>
           </div>
 
           {/* Services */}
           <div>
-            <h4 className="mb-4 text-sm font-semibold tracking-widest uppercase text-fg">
+            <h4 className="mb-4 text-sm font-semibold tracking-widest uppercase text-fg-primary">
               {t("servicesTitle")}
             </h4>
             <ul className="flex flex-col gap-2.5">
@@ -53,7 +53,7 @@ export default async function Footer({ contactEmail }: FooterProps) {
                 <li key={item}>
                   <a
                     href="#services"
-                    className="text-sm transition-colors cursor-default text-fg-4 hover:text-fg-2"
+                    className="text-sm transition-colors cursor-default text-fg-muted light:text-fg-secondary hover:text-fg-secondary"
                   >
                     {item}
                   </a>
@@ -64,14 +64,14 @@ export default async function Footer({ contactEmail }: FooterProps) {
 
           {/* Contact */}
           <div>
-            <h4 className="mb-4 text-sm font-semibold tracking-widest uppercase text-fg">
+            <h4 className="mb-4 text-sm font-semibold tracking-widest uppercase text-fg-primary">
               {t("contactTitle")}
             </h4>
             <ul className="flex flex-col gap-2.5">
               <li>
                 <a
                   href={`mailto:${contactEmail}`}
-                  className="text-sm transition-colors text-fg-4 hover:text-accent"
+                  className="text-sm transition-colors text-fg-muted light:text-fg-secondary hover:text-link"
                 >
                   {contactEmail}
                 </a>
@@ -85,7 +85,7 @@ export default async function Footer({ contactEmail }: FooterProps) {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={s.label}
-                  className="flex justify-center items-center w-9 h-9 rounded-lg border transition-all duration-200 bg-elevated border-line text-fg-3 hover:text-accent hover:border-accent/40"
+                  className="flex justify-center items-center w-9 h-9 rounded-lg border transition-colors duration-200 bg-elevated border-line text-fg-muted hover:text-link hover:border-complementary/40"
                 >
                   {s.icon}
                 </a>
@@ -95,9 +95,9 @@ export default async function Footer({ contactEmail }: FooterProps) {
         </div>
 
         {/* Copyright */}
-        <div className="flex flex-col gap-4 justify-between items-center pt-8 text-xs border-t border-line sm:flex-row text-fg-4">
+        <div className="flex flex-col gap-4 justify-between items-center pt-8 text-xs border-t border-line sm:flex-row text-fg-muted light:text-fg-secondary">
           <p>{t("copyright", { year: currentYear })}</p>
-          <CookiePreferencesButton className="transition-colors cursor-pointer hover:text-accent">
+          <CookiePreferencesButton className="transition-colors cursor-pointer hover:text-link">
             {t("managePreferences")}
           </CookiePreferencesButton>
         </div>

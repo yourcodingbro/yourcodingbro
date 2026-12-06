@@ -27,11 +27,11 @@ export default function Contact() {
           {/* Left — copy */}
           <Reveal>
             <SectionBadge className="mb-5">{t("badge")}</SectionBadge>
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-fg mb-5 tracking-tight leading-tight">
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-fg-primary mb-5 tracking-tight leading-tight">
               <div>{t("title")}</div>
               <div className="gradient-text">{t("titleHighlight")}</div>
             </h2>
-            <p className="text-fg-3 text-base sm:text-lg leading-relaxed mb-8">
+            <p className="text-fg-muted text-base sm:text-lg leading-relaxed mb-8">
               {t("description", { hours: RESPONSE_HOURS })}
             </p>
 
@@ -39,7 +39,7 @@ export default function Contact() {
               {perks.map((item) => (
                 <div key={item.id} className="flex items-center gap-3">
                   <span className="text-lg">{item.icon}</span>
-                  <span className="text-fg-2 text-sm">{getPerkText(item)}</span>
+                  <span className="text-fg-secondary text-sm">{getPerkText(item)}</span>
                 </div>
               ))}
             </div>

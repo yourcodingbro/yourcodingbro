@@ -8,6 +8,8 @@ const iconSize = 40;
 export type LogoProps = {
   full?: boolean;
   onClick?: () => void;
+  /** Always show the white logo: for a brand ground that stays dark in both themes. */
+  onDark?: boolean;
 };
 
 /*
@@ -18,11 +20,11 @@ export type LogoProps = {
  * Dark mode  → logo-white.png / logo-icon-white.png
  * Light mode → logo.png       / logo-icon.png
  */
-export default function Logo({ full, onClick }: LogoProps) {
+export default function Logo({ full, onClick, onDark }: LogoProps) {
   if (full) {
     return (
       <Link href="/" onClick={onClick} className="flex items-center">
-        <FullLogo />
+        <FullLogo onDark={onDark} />
       </Link>
     );
   }
@@ -31,18 +33,18 @@ export default function Logo({ full, onClick }: LogoProps) {
     <Link href="/" onClick={onClick} className="flex items-center">
       {/* ── Mobile: icon only ── */}
       <span className="md:hidden">
-        <IconLogo />
+        <IconLogo onDark={onDark} />
       </span>
 
       {/* ── Desktop: full horizontal logo ── */}
       <span className="hidden md:flex">
-        <FullLogo />
+        <FullLogo onDark={onDark} />
       </span>
     </Link>
   );
 }
 
-function FullLogo() {
+function FullLogo({ onDark }: { onDark?: boolean }) {
   return (
     <>
       <Image
@@ -50,22 +52,24 @@ function FullLogo() {
         alt={altText}
         width={fullWidth}
         height={iconSize}
-        className="logo logo-dark"
+        className={onDark ? "logo" : "logo logo-dark"}
         priority
       />
-      <Image
-        src="/logo.png"
-        alt={altText}
-        width={fullWidth}
-        height={iconSize}
-        className="logo logo-light"
-        priority
-      />
+      {!onDark && (
+        <Image
+          src="/logo.png"
+          alt={altText}
+          width={fullWidth}
+          height={iconSize}
+          className="logo logo-light"
+          priority
+        />
+      )}
     </>
   );
 }
 
-function IconLogo() {
+function IconLogo({ onDark }: { onDark?: boolean }) {
   return (
     <>
       <Image
@@ -73,17 +77,19 @@ function IconLogo() {
         alt={altText}
         width={iconSize}
         height={iconSize}
-        className="logo logo-dark"
+        className={onDark ? "logo" : "logo logo-dark"}
         priority
       />
-      <Image
-        src="/logo-icon.png"
-        alt={altText}
-        width={iconSize}
-        height={iconSize}
-        className="logo logo-light"
-        priority
-      />
+      {!onDark && (
+        <Image
+          src="/logo-icon.png"
+          alt={altText}
+          width={iconSize}
+          height={iconSize}
+          className="logo logo-light"
+          priority
+        />
+      )}
     </>
   );
 }

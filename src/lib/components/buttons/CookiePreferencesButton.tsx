@@ -19,7 +19,7 @@ export default function CookiePreferencesButton({
       variant="link"
       onClick={() => CookieConsent.showPreferences()}
       className={cn(
-        "p-0 text-xs rounded-none dark:hover:text-fg-2 size-auto text-fg-4 hover:text-fg-2 hover:no-underline dark:bg-transparent dark:hover:bg-transparent",
+        "p-0 text-xs rounded-none dark:hover:text-fg-secondary size-auto text-fg-muted light:text-fg-secondary hover:text-fg-secondary hover:no-underline dark:bg-transparent dark:hover:bg-transparent",
         className
       )}
     >

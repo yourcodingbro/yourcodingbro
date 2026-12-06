@@ -10,8 +10,6 @@ async function fetchProjects(locale: string): Promise<Project[]> {
 
   if (error) throw new Error(error.message);
 
-  console.log(data);
-
   return (data ?? []).map((row: Project) => ({
     ...row,
     translations: row.translations,

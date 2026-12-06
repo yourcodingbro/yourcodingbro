@@ -11,6 +11,8 @@ export type FileUploadLabels = {
 };
 
 export type FileUploadProps = {
+  /** id for the file input, so a <label htmlFor> can name it. */
+  id?: string;
   onChange: (file: File | null) => void;
   accept?: string;
   compact?: boolean;
@@ -23,6 +25,7 @@ const defaultLabels: FileUploadLabels = {
 };
 
 export default function FileUpload({
+  id,
   onChange,
   accept,
   compact = false,
@@ -71,7 +74,7 @@ export default function FileUpload({
       onDragLeave={() => setDragging(false)}
       onDrop={handleDrop}
       className={cn(
-        "h-16 relative flex flex-col items-center justify-center gap-3 rounded-lg border-2 border-dashed px-3 transition-colors border-line hover:border-brand/50 hover:bg-surface/50 cursor-pointer",
+        "h-16 relative flex flex-col items-center justify-center gap-3 rounded-lg border-2 border-dashed px-3 transition-colors border-fg-muted hover:border-brand/50 hover:bg-surface/50 cursor-pointer",
         {
           "border-brand/40 bg-brand/5 cursor-default hover:border-brand/40 hover:bg-brand/5":
             !!file,
@@ -80,21 +83,23 @@ export default function FileUpload({
       )}
     >
       <input
+        id={id}
         ref={inputRef}
         type="file"
         accept={accept}
-        className="hidden"
+        // sr-only, not hidden: the input stays in the tab order and opens the picker with Enter or Space.
+        className="sr-only"
         onChange={(e) => handleFile(e.target.files?.[0] ?? null)}
       />
 
       {file ? (
         <div className="flex w-full items-center gap-3">
           <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-brand/15">
-            <FileText className="h-4 w-4 text-brand" />
+            <FileText className="h-4 w-4 text-link" />
           </div>
           <div className="min-w-0 flex-1">
-            <p className="truncate text-sm font-medium text-fg">{file.name}</p>
-            <p className="text-xs text-fg-4">
+            <p className="truncate text-sm font-medium text-fg-primary">{file.name}</p>
+            <p className="text-xs text-fg-muted">
               {(file.size / 1024).toFixed(0)} KB
             </p>
           </div>
@@ -104,7 +109,7 @@ export default function FileUpload({
             icon={<X className="h-4 w-4" />}
             iconPosition="after"
             onClick={handleRemove}
-            className="size-7 text-fg-3 rounded-md transition-colors hover:text-fg dark:hover:bg-line"
+            className="size-7 text-fg-muted rounded-md transition-colors hover:text-fg-primary dark:hover:bg-line"
           />
         </div>
       ) : (
@@ -115,11 +120,11 @@ export default function FileUpload({
           )}
         >
           {!compact && (
-            <CloudUpload className="size-6 transition-colors text-fg-3 hover:text-brand" />
+            <CloudUpload className="size-6 transition-colors text-fg-muted hover:text-link" />
           )}
           <div className="text-center">
-            <p className="text-sm text-fg-3">
-              <span className="font-medium text-fg-2">{labels.clickToUpload}</span>{" "}
+            <p className="text-sm text-fg-muted">
+              <span className="font-medium text-fg-secondary">{labels.clickToUpload}</span>{" "}
               {labels.dragAndDrop}
             </p>
           </div>
