@@ -65,7 +65,7 @@ The homepage of a friendly, independent developer who builds websites, webshops,
 1. **YCB rules win.** The tokens in `src/app/globals.css`, the logo, Geist, and the rules in this file override anything in the references.
 2. **Colour values and theme mappings in `globals.css` are fixed.** Use the tokens; never edit a value or add a literal colour. Light theme overrides only the grounds and foregrounds (`[data-theme="light"]`).
 3. **The references are discipline, not clothes.** They are kept verbatim in `design-references/<brand>/DESIGN.md`. Borrow how they decide (spacing, restraint, hierarchy), never their fonts, colours, gradients or signature effects. Their weights are qualitative and independent of colour allocation.
-4. **Scope.** These rules bind the homepage (`<main class="ycb-home">`) and the header. Subpages follow them as they are revised.
+4. **Scope.** These rules bind every page. The homepage and every subpage are wrapped, header and footer included, in `.ycb-home`, which carries the focus outlines, CTA colours, text wrapping, anchor offset and reduced-motion rules from `globals.css`.
 
 ## Visual direction
 
@@ -88,6 +88,33 @@ Grounds change where the reading order changes, and alternate between `bg` and `
 | Footer | `bg` | | | |
 
 Why two brand bands: the hero is the first and strongest moment, the contact band is the destination of every CTA. They differ in tone (a `brand-dark` → `brand-darker` gradient with a centred hook against flat `brand-darker` with a form) and everything between them stays neutral, so they bracket the page instead of competing. Between them the page alternates `bg` and `surface` once per section: Services `bg`, Process `surface`, Testimonials `bg`, Selected work `surface`, FAQ `bg`. Testimonials end on their centred CTA; the hairline and the shift to `surface` mark the turn from what clients say to what was built. The light-blue process band and the brand testimonials band stay retired: in dark theme the light band outranked every CTA.
+
+## Site structure and shared templates
+
+Pages (internal path → public URLs, hu / en; routes in `src/i18n/routing.ts`):
+
+| Page | URLs | Template |
+|---|---|---|
+| Home | `/` · `/en` | Homepage sections |
+| Services hub | `/szolgaltatasok` · `/en/services` | `ServicesHubPage`: the four services as rows, each linking to its page |
+| Service pages | `/szolgaltatasok/{automatizalas, weboldal-fejlesztes, webshop-fejlesztes, egyedi-webalkalmazas-fejlesztes}` · `/en/services/{automation, website-development, ecommerce-development, custom-web-app-development}` | `ServicePage` (the service-page template) |
+| Work | `/portfolio` · `/en/portfolio` | `PortfolioPage`: every project as a `WorkList` row |
+| Case study | `/portfolio/<slug>` | `CaseStudyPage`; only for projects in `CASE_STUDIES` (none yet) |
+| Contact | `/kapcsolat` · `/en/contact` | `ContactPage`: perks beside the shared `ContactForm` |
+
+Retired: About (`/rolam`, `/en/about`) redirects permanently to the homepage in its locale (`next.config.ts`). Testimonials and FAQ live only on the homepage.
+
+**`SubpageLayout`** (`src/lib/layout/SubpageLayout.tsx`) is the shell every subpage shares: the on-brand header; a `brand-dark` → `brand-darker` band (the hero in miniature) with breadcrumbs (also BreadcrumbList JSON-LD), the H1, one intro line and the CTA; the page's sections; a closing `brand-darker` contact band (heading from `contact.homeTitle`, CTA to the Contact page; off on the Contact page); the footer. **`PageSection`** gives sections the homepage's spacing (py 80–96px), container (`max-w-6xl`), heading scale and optional `surface` band with hairlines, plus an `action` slot for a quiet link such as "All work".
+
+**Subpage surface map:** brand band → `bg` → `surface` (related work on service pages) → `bg` → brand contact band → footer. Both ends are brand, as on the homepage.
+
+**`WorkList`** (`src/lib/components/work/WorkList.tsx`) renders projects for the homepage shortlist, the portfolio, service pages and case studies: image, service label (a link to the service page, except on that page), name, plain-language description and live link. Data comes server-side from `getWork` (`src/lib/queries/projects-server.ts`), so it is in the initial HTML. `PROJECT_SERVICE` in `src/data/services.ts` maps projects to services.
+
+**CTA routing.** One wording, `pages.homepage.cta`. On the homepage every CTA, the header's included, scrolls to the form at `#contact`. On subpages every CTA opens the Contact page in the active locale (`HomeCta target="page"`). The Contact page hides the header CTA. Anchor targets sit below the 80px header (`.ycb-home [id]` scroll margin).
+
+**Navigation.** Services (hub), Work (portfolio) and How I work (the homepage's `#process`, `/#process` from subpages), with the CTA beside them. The full bar shows from `lg`; below it the menu drawer holds the links and the CTA (at `md` the Hungarian bar did not fit). The current section has `aria-current="page"`. The footer lists the four service pages.
+
+**SEO.** `pageMetadata` (`src/lib/seo.ts`) gives each subpage its title (the layout template adds "| YourCodingBro"), description, self-canonical and reciprocal hreflang for both locales, with x-default on the unprefixed (Hungarian, language-detecting) URL. The sitemap lists every page once per locale. Service pages carry Service JSON-LD.
 
 ## Reference influences
 
@@ -175,7 +202,7 @@ Body copy uses `text-wrap: pretty` and h2/h3 `balance` (`globals.css`, Homepage 
 - **Portrait:** not on the homepage since the hero hook replaced the bio. `Portrait` stays in `src/shared` for when a real photo exists.
 - **Projects:** real project images from the portfolio.
 - **Selected work:** a real screenshot where one exists (Sugár Mozi's booking pages on desktop and phones, `image` in `src/data/selected-work.ts`), otherwise the project's 1400×1024 logo card from Supabase. Logo images have empty alt text because the name sits beside them; screenshots get a description (`pages.homepage.work.imageAlt`). `sizes` match the rendered column (100vw / 40vw / 370px).
-- **Portfolio cards (`/portfolio`):** `sizes` match the carousel basis (85vw / 50vw / 360px).
+- **Project rows (everywhere):** `WorkList` uses the same images and `sizes`, `loading="lazy"`.
 - No stock photography, illustrations, drawn device frames, logo walls, glows or glowing blobs. The hero gradient is linear; the one drawing is the underline stroke; the timeline bars are drawn from real figures.
 
 ## Motion
@@ -194,9 +221,9 @@ Body copy uses `text-wrap: pretty` and h2/h3 `balance` (`globals.css`, Homepage 
 - `Steps` — numbered steps, vertical on phones, a row from `lg`; markers `brand-lighter` on dark and `brand` on light, body in `fg-secondary`.
 - `Portrait` — square portrait slot with a labelled placeholder.
 
-**Homepage-local compositions** (`src/lib/layout/sections/`): `Hero`, `Services` (four example forms keyed by service id: Flow, PageList, Timeline, Ledger; each service has `id="service-<id>"` for the hero links), `Process` (steps plus week-scaled timeline bars), `SocialProof`, `SelectedWork` (server component, `id="portfolio"` so the header's Work link still lands on it), `FAQ`, `HomeContact`, and `HomeCta`. The full portfolio (`src/views/PortfolioPage.tsx`) keeps the carousel, `ProjectCard` and `ProjectModal`.
+**Homepage-local compositions** (`src/lib/layout/sections/`): `Hero`, `Services` (four example forms keyed by service id: Flow, PageList, Timeline, Ledger; each service has `id="service-<id>"` for the hero links), `Process` (steps plus week-scaled timeline bars), `SocialProof`, `SelectedWork` (server component, `id="portfolio"` so the header's Work link still lands on it), `FAQ`, `HomeContact`, and `HomeCta`. Services exports `ServiceExample`, which the service pages reuse, and links each service to its page. Subpage templates live in `src/views/`.
 
-**The CTA.** One wording, `pages.homepage.cta` ("Let's talk about it" / „Beszéljünk róla”), rendered by `HomeCta` in the hero (`tone="onBrand"`), centred below the process timelines and after the testimonials, always linking to `#contact`. The homepage header (`<Header home />`) hides its CTA, sits on brand in both themes (transparent over the hero, brand glass once scrolled, white focus outline via `.ycb-header-on-brand`), has 44px controls on phones, and its mobile drawer is a modal dialog (focus moves in, Tab is trapped, Escape closes, focus returns to the toggle), and links Services, Work and Contact to the sections on the page (`homeHref` in `src/data/nav-items.ts`). Every other link is ordinary navigation.
+**The CTA.** One wording, `pages.homepage.cta` ("Let's talk about it" / „Beszéljünk róla”), rendered by `HomeCta` in the hero, centred below the process timelines and after the testimonials, and in the header (routing: see Site structure). The header sits on brand on every page (transparent over the hero, brand glass once scrolled, white focus outline via `.ycb-header-on-brand`), has 44px controls on phones, and its mobile drawer is a modal dialog (focus moves in, Tab is trapped, Escape closes, focus returns to the toggle). On the homepage How I work and the CTA are anchors (`homeHref` in `src/data/nav-items.ts`); every other link is ordinary navigation through next-intl's `Link`.
 
 **Buttons.** The CTA colours come from `globals.css`, not utilities: `HomeCta` renders `.ycb-cta-primary` on neutral grounds (dark: `brand-lighter` fill, 4.84:1 text, 3.95:1 against `bg`; light: `brand`, 9.6:1; hover and pressed step down the ladder) and `.ycb-cta-on-brand` only directly on a brand band (`accent` fill with `accent-fg`, 7.7:1; pressed `accent-darker` with `brand-fg`, 4.7:1). Pill, at least 48px tall, arrow after the label, the label wraps rather than clipping on narrow phones. The form submit is a `brand` pill on the white/`surface` card.
 

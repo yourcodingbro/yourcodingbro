@@ -16,13 +16,13 @@ Before editing anything, read:
 
 They win over your defaults. When they disagree with each other, PRODUCT.md decides what is said and DESIGN.md decides how it looks.
 
-**The order of work for any homepage change** (each step is detailed below):
+**The order of work for any change to a public page** (the homepage, the services hub and service pages, the portfolio, case studies, contact) (each step is detailed below):
 
 1. Read [PRODUCT.md](../../../PRODUCT.md) and [DESIGN.md](../../../DESIGN.md).
 2. Make the change (sections 2–3).
 3. **Copy-editing audit** of all rendered copy, every locale, read as a microbusiness or SME owner (section 4).
 4. **Copywriting fixes** for the lines the audit flags, applied in the locale files (section 4).
-5. **Design audit** with the best-fit installed design skill: read the skills' docs and pick the one that fits the job (for a full-page technical pass, `impeccable` `audit`; for a heuristic UX review, `impeccable` `critique`). Use Hallmark only when the owner names it. Cover the whole page in both themes at 1440×900 and 390×844 (section 5).
+5. **Design audit** with the best-fit installed design skill: read the skills' docs and pick the one that fits the job (for a full-page technical pass, `impeccable` `audit`; for a heuristic UX review, `impeccable` `critique`). Use Hallmark only when the owner names it. Cover every affected page in both themes at 1440×900, 768×1024 and 390×844 (section 5).
 6. **Fix and verify on the rendered page** (section 6). Present options before any new subjective design or content decision.
 
 ## 2. Inspect what exists
@@ -31,6 +31,7 @@ They win over your defaults. When they disagree with each other, PRODUCT.md deci
 - **Components:** `node_modules/@yourcodingbro/components/dist/index.d.ts` (Button, Badge, Input, Label, Select, Card, Accordion, Toaster, Container, FadeIn, Stagger, LanguageSwitcher, ThemeSwitcher) and its README.
 - **Shared gaps:** `src/shared/` (`Steps`, `Portrait`).
 - **Homepage compositions:** `src/lib/layout/sections/` and `src/app/[locale]/page.tsx`.
+- **Subpages:** `SubpageLayout` and `PageSection` (`src/lib/layout/SubpageLayout.tsx`) wrap every subpage; the templates are in `src/views/` (`ServicesHubPage`, `ServicePage`, `PortfolioPage`, `CaseStudyPage`, `ContactPage`); routes in `src/app/[locale]/(subpages)/`, public URLs in `src/i18n/routing.ts`, metadata through `pageMetadata` (`src/lib/seo.ts`), projects through `WorkList` and `getWork`. DESIGN.md's "Site structure and shared templates" section describes them.
 - **Copy:** `src/i18n/translations/en.json` and `hu.json`. Every visible string goes through next-intl, in both languages.
 
 ## 3. Build in this order
@@ -38,6 +39,7 @@ They win over your defaults. When they disagree with each other, PRODUCT.md deci
 1. **Prefer the package.** Use `@yourcodingbro/components` when it has the part. Override classes through `className` (its `cn` merges like tailwind-merge). Do not import `@yourcodingbro/components/styles.css`: `globals.css` already `@source`s the package and maps its shadcn names to YCB tokens.
 2. **Reusable gap → `src/shared/`.** If the kit lacks something reusable, add it there: typed props, exported `<Name>Props`, any hooks it needs, no app-specific copy or data, and export it from `src/shared/index.ts`.
 3. **Page-specific → local.** Compositions for one page stay beside that page's sections.
+4. **A new subpage** uses `SubpageLayout`, `PageSection` and `pageMetadata`, gets an entry in `routing.ts` (both locales) and in `src/app/sitemap.ts`, and is linked from the navigation or a related page. A page without enough real content stays out of the navigation and the sitemap.
 
 Keep these rules from DESIGN.md:
 - **Neutral first:** homepage grounds follow the surface map in DESIGN.md (brand hero and contact bands at the ends, `bg` and `surface` alternating between them, `elevated` sparingly). Do not add a coloured band without updating that map.
@@ -47,11 +49,11 @@ Keep these rules from DESIGN.md:
 - **Contrast is for muted, disabled and skeleton states.**
 - **Destructive is for errors.**
 - **Focus:** the brand outline from `globals.css` must stay visible on every control.
-- **Homepage CTA:** one call to action wording (`pages.homepage.cta`) that always opens the contact form.
+- **One CTA:** one wording (`pages.homepage.cta`). On the homepage it scrolls to `#contact`; on subpages it opens the Contact page in the active locale (`HomeCta target="page"`).
 
 ## 4. Copy: `copy-editing` audit, then `copywriting` fixes
 
-Any change to visitor-facing homepage copy (a string in `pages.homepage.*`, `globals.header` or `globals.footer`, or a component that adds, removes or reorders visible text) is not done until the `copy-editing` skill has reviewed it.
+Any change to visitor-facing copy (any string in the locale files, or a component that adds, removes or reorders visible text), metadata and form, empty and error states included, is not done until the `copy-editing` skill has reviewed it.
 
 1. **Start from what is there.** Check `git status` and the diffs first. Manual edits by the owner are the editorial baseline: keep their meaning, wording choices and removals, and finish them (drop code and keys they left behind) instead of reverting them. A change made in one locale is a decision for every locale.
 2. **Follow PRODUCT.md.** Positioning, the four services, first-person singular voice, the one no-obligation CTA, and the proof rules: no invented figures, clients or quotes, and timelines stay scope-dependent ("typically", "depends on scope").
@@ -71,11 +73,21 @@ Any change to visitor-facing homepage copy (a string in `pages.homepage.*`, `glo
 - Open the page in the browser: 1440×900 and 390×844, dark and light themes, `/en` and `/hu`.
   - Every CTA lands on the contact form, and the hero's service links land on `#service-*` below the header.
   - The header turns to glass on scroll and back at the top; the mobile menu traps focus, closes on Escape and returns focus to the toggle.
-  - The carousel's active dot follows arrows, dots and swipes.
-  - The contact form submits with the optional details empty and with them filled.
+  - The menu bar fits at 1024 and the drawer takes over below `lg`.
+  - Both contact entry points (the homepage form, the Contact page) validate and submit, with the optional details empty and filled. Do not send real enquiries without the owner's go-ahead: `/api/contact` emails the owner.
   - Tab through the page: the focus outline is visible on every control.
   - No horizontal overflow.
   - Content stays visible under reduced motion.
 - For copy changes: no raw keys or English fallbacks on `/hu`, and every CTA still reads `pages.homepage.cta` in both languages.
 - Check the result against DESIGN.md's Don't list and PRODUCT.md's voice and proof rules: no invented figures, quotes or logos, and no unconfirmed stats.
 - If a deliberate design decision changed, update DESIGN.md (and PRODUCT.md for product facts) in the same change.
+
+## 7. Recurring site audit
+
+Run this after any change to routes, navigation or templates, and before a release:
+
+1. **Routes:** every page in `src/app/sitemap.ts` returns 200 in both locales with a distinct H1 and title; its canonical is itself and its hreflang lists both locales plus x-default; retired URLs (`/rolam`, `/en/about`) answer 308 to their replacement; unknown slugs answer 404. Check on a production build (`npx next build` then `npx next start`); the dev server can return a stray 500 while it reloads.
+2. **Links:** primary content and internal links are in the server HTML (`curl` the page); service pages and their projects link both ways; the language switcher keeps the visitor on the same page.
+3. **Design:** the design skill's detector and screenshots on every page (section 5).
+4. **Copy:** the `copy-editing` pass across all rendered text in both locales (section 4).
+5. Record structural decisions in PRODUCT.md and DESIGN.md.

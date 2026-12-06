@@ -1,20 +1,24 @@
 import { getTranslations } from "next-intl/server";
 import { ArrowRight } from "lucide-react";
 import { Button } from "@yourcodingbro/components";
+import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
 
 type HomeCtaProps = {
-  /** "onBrand" only where the CTA sits directly on a brand band; colours come from .ycb-cta-primary / .ycb-cta-on-brand in globals.css. */
-  tone?: "default" | "onBrand";
   className?: string;
+  /** "home" scrolls to the homepage form (#contact); "page" opens the Contact page in the active locale (subpages). */
+  target?: "home" | "page";
 };
 
-/** The homepage's one call to action. Every instance opens the same contact form (#contact). */
-export default async function HomeCta({
-  tone = "default",
-  className,
-}: HomeCtaProps) {
+/** The site's one call to action, one wording everywhere. Colours come from .ycb-cta-on-brand in globals.css. */
+export default async function HomeCta({ className, target = "home" }: HomeCtaProps) {
   const t = await getTranslations("pages.homepage");
+  const label = (
+    <>
+      {t("cta")}
+      <ArrowRight aria-hidden="true" className="shrink-0" />
+    </>
+  );
 
   return (
     <Button
@@ -27,10 +31,7 @@ export default async function HomeCta({
         className
       )}
     >
-      <a href="#contact">
-        {t("cta")}
-        <ArrowRight aria-hidden="true" className="shrink-0" />
-      </a>
+      {target === "home" ? <a href="#contact">{label}</a> : <Link href="/contact">{label}</Link>}
     </Button>
   );
 }

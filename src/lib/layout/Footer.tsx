@@ -1,6 +1,8 @@
-﻿import { FaLinkedin, FaFacebook } from "react-icons/fa6";
+import { FaLinkedin, FaFacebook } from "react-icons/fa6";
 import { getTranslations } from "next-intl/server";
 import Logo from "@/lib/components/atoms/Logo";
+import { Link } from "@/i18n/navigation";
+import { servicePath, type ServiceId } from "@/data/services";
 import CookiePreferencesButton from "@/lib/components/buttons/CookiePreferencesButton";
 
 const currentYear = new Date().getFullYear();
@@ -26,8 +28,7 @@ export default async function Footer({ contactEmail }: FooterProps) {
   const t = await getTranslations("globals.footer");
   const serviceItems = (await getTranslations("pages.homepage.services")).raw(
     "homeItems"
-  ) as { title: string }[];
-  const serviceNames = serviceItems.map((item) => item.title);
+  ) as { id: ServiceId; title: string }[];
 
   return (
     <footer className="border-t border-line bg-bg">
@@ -45,18 +46,18 @@ export default async function Footer({ contactEmail }: FooterProps) {
 
           {/* Services */}
           <div>
-            <h4 className="mb-4 text-sm font-semibold tracking-widest uppercase text-fg-primary">
+            <h4 className="mb-4 text-[15px] font-semibold text-fg-primary">
               {t("servicesTitle")}
             </h4>
             <ul className="flex flex-col gap-2.5">
-              {serviceNames.map((item) => (
-                <li key={item}>
-                  <a
-                    href="#services"
-                    className="text-sm transition-colors cursor-default text-fg-muted light:text-fg-secondary hover:text-fg-secondary"
+              {serviceItems.map((item) => (
+                <li key={item.id}>
+                  <Link
+                    href={servicePath(item.id)}
+                    className="text-sm transition-colors text-fg-muted light:text-fg-secondary hover:text-fg-primary"
                   >
-                    {item}
-                  </a>
+                    {item.title}
+                  </Link>
                 </li>
               ))}
             </ul>
@@ -64,7 +65,7 @@ export default async function Footer({ contactEmail }: FooterProps) {
 
           {/* Contact */}
           <div>
-            <h4 className="mb-4 text-sm font-semibold tracking-widest uppercase text-fg-primary">
+            <h4 className="mb-4 text-[15px] font-semibold text-fg-primary">
               {t("contactTitle")}
             </h4>
             <ul className="flex flex-col gap-2.5">

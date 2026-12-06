@@ -2,13 +2,10 @@
   "globals": {
     "header": {
       "navLinks": {
-        "whyUs": "Rólam",
         "services": "Szolgáltatások",
         "work": "Munkáim",
-        "testimonials": "Vélemények",
-        "contact": "Kapcsolat"
+        "howIWork": "Így dolgozom"
       },
-      "startProject": "Árajánlat kérése",
       "toggleMenu": "Menü megnyitása",
       "languageLabel": "Nyelv"
     },
@@ -16,9 +13,8 @@
       "description": "Weboldalakat, webshopokat, automatizálásokat és webalkalmazásokat készítek kisebb cégeknek, és közvetlenül velem dolgozol.",
       "servicesTitle": "Szolgáltatások",
       "contactTitle": "Kapcsolat",
-      "startProject": "Indítsunk egy projektet",
       "copyright": "© {year} YourCodingBro. Minden jog fenntartva.",
-      "managePreferences": "Süti beállítások kezelése"
+      "managePreferences": "Sütibeállítások kezelése"
     },
     "cookieConsent": {
       "consentModal": {
@@ -55,10 +51,10 @@
   "pages": {
     "homepage": {
       "seo": {
-        "title": "YourCodingBro — Weboldalak, webshopok és automatizálások kisebb cégeknek",
+        "title": "Weboldalak, webshopok és automatizálások kisebb cégeknek | YourCodingBro",
         "description": "Viktor vagyok, független fejlesztő. Weboldalakat, webshopokat, automatizálásokat és egyedi webes alkalmazásokat készítek kis- és középvállalkozásoknak, és közvetlenül velem dolgozol.",
         "ogLocale": "hu_HU",
-        "keywords": "freelance fejlesztő, webfejlesztés, Next.js fejlesztő, full-stack fejlesztő, automatizálás, MVP fejlesztés, React fejlesztő, TypeScript, SaaS fejlesztés, webalkalmazás fejlesztő"
+        "keywords": "weboldal készítés, webshop készítés, üzleti folyamatok automatizálása, egyedi webalkalmazás fejlesztés, kisvállalkozás weboldal, független webfejlesztő"
       },
       "hero": {
         "title": "<line><mark>Könnyebben</mark> találjanak meg az ügyfeleid.</line>",
@@ -85,54 +81,6 @@
         ]
       },
       "services": {
-        "title": "Szolgáltatások ",
-        "titleHighlight": "a te céljaidra szabva",
-        "description": "Három fókuszált terület — mindegyik úgy kialakítva, hogy közvetlen értéket teremtsen az ügynökségi feleslegek nélkül.",
-        "items": [
-          {
-            "title": "Munkafolyamat automatizálás",
-            "tagline": "Spórolj meg heti több órát",
-            "description": "Olyan automatizált folyamatokat tervezek és építek, amelyek megszüntetik a monoton feladatokat, összekötik az eszközeidet, és hagyják a csapatodat a lényegre fókuszálni.",
-            "bullets": [
-              "Belső működési folyamatok automatizálása",
-              "API és webhook integrációk",
-              "Időzített feladatok és triggerek",
-              "Egyedi Dashboard-ok",
-              "Értesítési és riasztási rendszerek",
-              "Adatszinkronizálás és ETL folyamatok"
-            ]
-          },
-          {
-            "title": "Full-Stack Fejlesztés",
-            "tagline": "Az ötlettől a működő termékig",
-            "description": "Skálázható webalkalmazások — a letisztult weboldalaktól (Landing Page) a komplex SaaS rendszerekig, pixel-pontosan és használatra készen.",
-            "bullets": [
-              "MVP építés és gyors prototípuskészítés",
-              "UI/UX fejlesztés",
-              "API fejlesztés és külső integrációk",
-              "Adatbázis tervezés",
-              "Automatizált deploy és frissítések (CI/CD)",
-              "Elavult rendszerek modernizálása",
-              "Teljesítmény-audit és optimalizálás",
-              "Technikai tanácsadás"
-            ]
-          },
-          {
-            "title": "Mentorálás & Oktatás",
-            "tagline": "Tanulj a saját tempódban",
-            "description": "Személyre szabott, egyéni (1-on-1) kódolási alkalmak a te szintedhez és céljaidhoz igazítva — akár most kezded, akár a karrieredben lépnél szintet.",
-            "bullets": [
-              "Programozási alapok",
-              "React, TypeScript és modern JavaScript",
-              "Rendszertervezési és architektúra alapok",
-              "Az első projekted megépítése az elejétől a végéig",
-              "Code review és best practice-ek",
-              "Interjú felkészítés és karriertanácsadás"
-            ]
-          }
-        ],
-        "seeMore": "Mutass többet",
-        "showLess": "Kevesebb mutatása",
         "homeTitle": "Négy dolog, amiben segíteni tudok",
         "homeDescription": "Válaszd azt, amelyikre szükséged van, vagy kombináld őket. Közvetlenül velem dolgozol, és a kész munka kódja a tiéd.",
         "homeItems": [
@@ -160,7 +108,7 @@
           },
           {
             "id": "website",
-            "title": "Weboldal-fejlesztés",
+            "title": "Weboldal fejlesztés",
             "description": "Céges weboldalak, portfóliók és blogok kis- és középvállalkozásoknak, úgy felépítve, hogy a keresőkben is rád találjanak. A szövegeket és képeket te magad cseréled, nem kell minden módosításhoz fejlesztőt hívnod.",
             "example": {
               "title": "Saját kezűleg szerkeszthető weboldal",
@@ -176,7 +124,7 @@
           },
           {
             "id": "ecommerce",
-            "title": "Webshop-fejlesztés",
+            "title": "Webshop fejlesztés",
             "description": "Webáruházak ahhoz igazítva, ahogyan értékesítesz, a katalógustól a fizetésig, előrendeléssel is. A számlázás, a készlet és a szállítás a már használt eszközeidhez kapcsolódik.",
             "example": {
               "title": "Előrendelős webáruház",
@@ -192,7 +140,7 @@
           },
           {
             "id": "custom",
-            "title": "Egyedi webalkalmazás-fejlesztés",
+            "title": "Egyedi webalkalmazás fejlesztés",
             "description": "Ha a kész megoldások nem illenek hozzád: a saját szoftvertermék első verziója, piactér, kurzusplatform, belső eszköz vagy a saját hardvereden futó szoftver.",
             "example": {
               "title": "Online kurzusplatform (LMS)",
@@ -209,19 +157,10 @@
               ]
             }
           }
-        ]
-      },
-      "portfolio": {
-        "title": "A bizonyíték az ",
-        "titleHighlight": "eredményekben van.",
-        "description": "Valódi ügyfeleknek leszállított, működő termékek — böngéssz a munkáim között",
-        "error": "Most nem sikerült betölteni a projekteket.",
-        "goToSlide": "Ugrás a(z) {number}. diára"
+        ],
+        "more": "Részletek"
       },
       "socialProof": {
-        "title": "Mit mondanak ",
-        "titleHighlight": "az ügyfeleim?",
-        "description": "Ne rám hallgass — ezt mondták a közös munkáról",
         "testimonials": [
           {
             "quote": "Zseniális volt! A legtöbb jelentkezővel ellentétben Viktor azonnal megértette az igényt, és rendkívül gyorsan megvalósította… ráadásul a vártnál is többet nyújtott, és további hasznos opciókat is javasolt!",
@@ -303,10 +242,6 @@
         ]
       },
       "contact": {
-        "badge": "Építsünk közösen valami újat",
-        "title": "Van egy ötleted? ",
-        "titleHighlight": "Beszéljünk róla.",
-        "description": "Oszd meg velem, mit szeretnél felépíteni, és {hours} órán belül jelentkezem egy tervvel és becsléssel.",
         "perks": [
           {
             "id": "responseTime",
@@ -316,7 +251,7 @@
           {
             "id": "scope",
             "icon": "📋",
-            "text": "Ingyenes, kötelezettség nélküli bemutatkozó beszélgetés"
+            "text": "Ingyenes konzultáció"
           },
           {
             "id": "nda",
@@ -394,11 +329,16 @@
           "privacyNote": "Az üzenet elküldésével semmire nem kötelezed el magad.",
           "details": {
             "label": "További részletek",
-            "hint": "Telefonszám, költségkeret, csatolmány"
+            "hint": "Telefonszám, költségkeret, melléklet"
           }
         },
         "homeTitle": "Mesélj a projektedről",
-        "homeDescription": "Írj néhány sort arról, mire van szükséged. Válaszolok, és egyeztetünk egy rövid, kötelezettség nélküli beszélgetést."
+        "homeDescription": "Írj néhány sort arról, mire van szükséged. Válaszolok, és egyeztetünk egy rövid, kötelezettség nélküli beszélgetést.",
+        "seo": {
+          "title": "Kapcsolat: mesélj a projektedről",
+          "description": "Írj néhány sort arról, mire van szükséged. 48 órán belül válaszolok, és egyeztetünk egy rövid, kötelezettség nélküli beszélgetést."
+        },
+        "breadcrumb": "Kapcsolat"
       },
       "cta": "Beszéljünk róla",
       "process": {
@@ -472,6 +412,90 @@
           "description": "A Mentortools egy aktívan használt online kurzusplatform, amelynek a felületét úgy kellett megújítani, hogy közben senkit ne zavarjon a munkában. Átdolgozom a felhasználók által látott képernyőket, hogy átláthatóbbak és könnyebben használhatók legyenek. Szorosan együtt dolgozom a back-end csapatukkal, így minden frissítés úgy kerül élesbe, hogy a platform közben is működik."
         }
       }
+    },
+    "subpage": {
+      "home": "Főoldal",
+      "breadcrumbLabel": "Útvonal"
+    },
+    "servicesHub": {
+      "seo": {
+        "title": "Szolgáltatások: weboldal, webshop, automatizálás, webalkalmazás",
+        "description": "Négy terület, amiben kisvállalkozásoknak segítek: weboldal, webshop, üzleti folyamatok automatizálása és egyedi webalkalmazás. Nézd meg, mit tartalmaz mindegyik, és milyen munkák állnak mögötte."
+      },
+      "title": "Weboldalak, webshopok, automatizálások és egyedi webalkalmazások",
+      "breadcrumb": "Szolgáltatások",
+      "process": "Minden projekt ugyanazt a négy lépést követi az első beszélgetéstől az átadásig. <link>Így dolgozom</link>."
+    },
+    "servicePage": {
+      "services": "Szolgáltatások",
+      "scopeTitle": "Mit készíthetek neked?",
+      "timeline": "Jellemző időtartam",
+      "process": "Mielőtt bármi elindul, írásos ajánlatot kapsz a terjedelemmel, az árral és a pontos ütemtervvel. <link>Így dolgozom</link>.",
+      "workTitle": "Munkák ezen a területen",
+      "noWork": {
+        "automation": "Ehhez még nincs ügyfélprojekt, amit megmutathatnék. A fenti példa egy saját eszközöm.",
+        "other": "Ehhez még nincs ügyfélprojekt, amit megmutathatnék."
+      },
+      "otherTitle": "További szolgáltatások"
+    },
+    "servicePages": {
+      "automation": {
+        "title": "Üzleti folyamatok automatizálása kisvállalkozásoknak",
+        "description": "Összekötöm a már használt eszközeidet, és automatizálom az ismétlődő lépéseket, így senkinek nem kell kézzel átmásolnia a rendeléseket, számlákat és riportokat. Az első beszélgetéstől az átadásig közvetlenül velem dolgozol.",
+        "scope": [
+          "A már használt eszközeid összekötése, hogy az adatok maguktól átkerüljenek egyikből a másikba",
+          "Rendelések és számlák feldolgozása újragépelés nélkül",
+          "Táblázatok kitöltése és riportok összeállítása automatikusan",
+          "Adatok szinkronban tartása a rendszereid között, ütemezett feladatok",
+          "Mesterséges intelligencia ott, ahol valóban segít"
+        ]
+      },
+      "website": {
+        "title": "Weboldal fejlesztés kisvállalkozásoknak",
+        "description": "Céges weboldalak, portfóliók és blogok, amelyekre a keresőben is rátalálnak, és amelyeket egy egyszerű szerkesztőben magad frissítesz. Egy kisebb weboldal jellemzően 1–2 hét.",
+        "scope": [
+          "Céges weboldalak, portfóliók és blogok",
+          "Úgy felépítve, hogy a keresőben is rád találjanak",
+          "A szövegeket és a képeket te magad cseréled, egy egyszerű szerkesztőben",
+          "Meglévő oldal megújítása vagy átköltöztetése új rendszerbe"
+        ]
+      },
+      "ecommerce": {
+        "title": "Webshop fejlesztés kisvállalkozásoknak",
+        "description": "Webáruházak ahhoz igazítva, ahogyan értékesítesz, a katalógustól a fizetésig, előrendeléssel is. A fizetés, a szállítás, a készlet és a számlázás a már használt eszközeidhez kapcsolódik.",
+        "scope": [
+          "Termékkatalógus, kosár és fizetés",
+          "Előrendelés, ha a készlet megérkezése előtt is árulnál",
+          "Fizetés, szállítás, készlet és számlázás a már használt eszközeidhez kötve",
+          "Meglévő webshop gyorsítása"
+        ]
+      },
+      "custom": {
+        "title": "Egyedi webalkalmazás fejlesztés",
+        "description": "Ha a kész megoldások nem illenek hozzád: a saját szoftvertermék első verziója, piactér, kurzusplatform, belső eszköz vagy a saját hardvereden futó szoftver. Egy első verzió jellemzően 4–6 hét.",
+        "scope": [
+          "A saját szoftverterméked első verziója",
+          "Piacterek és kurzusplatformok",
+          "Belső eszközök, a vállalkozásod működéséhez igazítva",
+          "A saját hardvereden futó szoftver"
+        ]
+      }
+    },
+    "portfolioPage": {
+      "seo": {
+        "title": "Munkáim: ügyfélprojektek",
+        "description": "Ügyfélprojektek, amelyeken dolgoztam, egy mozi jegyfoglalásától egy gyorsabb webshopig. Mindegyiknél leírom, mire volt szüksége az ügyfélnek, mi készült, és mit tesz most lehetővé."
+      },
+      "title": "Projektek, amelyeken dolgoztam",
+      "intro": "Weboldalak, webshopok és webalkalmazások valódi ügyfeleknek. Mindegyiknél leírom, mire volt szüksége az ügyfélnek, mi készült, és mit tesz most lehetővé.",
+      "breadcrumb": "Munkáim",
+      "error": "Most nem sikerült betölteni a projekteket. Próbáld újra később."
+    },
+    "caseStudy": {
+      "problem": "Mire volt szüksége az ügyfélnek?",
+      "built": "Mi készült?",
+      "outcome": "Mi változott?",
+      "service": "Szolgáltatás: {service}"
     }
   }
 }

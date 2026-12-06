@@ -18,7 +18,7 @@ Web. Bilingual, English and Hungarian (next-intl, `/en` and `/hu`). Hungarian is
 
 **Primary:** owners of microbusinesses and SMEs (a shop, a salon, a small manufacturer, a service company) who need to be found online, sell online, or spend less time on repetitive admin. They have a business problem, not a technical specification. They value plain answers, predictable timelines, one accountable person and owning what they pay for. Many run the business alone or with a small team, so copy never assumes "your team".
 
-**Not the audience:** the earlier tutoring and mentorship offer is no longer sold. Mentorship testimonials stay on the portfolio page as history and are not shown on the homepage.
+**Not the audience:** the earlier tutoring and mentorship offer is no longer sold. Mentorship testimonials are no longer shown anywhere; their entries stay in the locale files (marked with `kind`) until the owner removes them.
 
 ## Positioning
 
@@ -60,11 +60,21 @@ Clients can still reach Viktor after handover. Regular support can be agreed as 
 ## Homepage conversion goal and contact rules
 
 - The homepage has **one** goal: **starting a no-obligation conversation**.
-- Every homepage CTA uses one localised label, `pages.homepage.cta`: "Let's talk about it" / „Beszéljünk róla”, and links to the contact form (`#contact`), which posts to `/api/contact`. The header's own CTA is hidden on the homepage. Subpages keep the header's "Get a quote" link to `/contact`.
+- Every homepage CTA uses one localised label, `pages.homepage.cta`: "Let's talk about it" / „Beszéljünk róla”, and links to the contact form (`#contact`), which posts to `/api/contact`. On the homepage every CTA, the header's included, scrolls to the form. On subpages every CTA (header, page band, closing band) opens the Contact page (`/kapcsolat`, `/en/contact`), which uses the same form, validation, `/api/contact` and "More details" disclosure.
 - The hero CTA carries the reassurance line „Az első beszélgetés kötetlen. Elég, ha elmondod, min szeretnél változtatni.”
 - **Required fields:** name, email and a message (20 characters or more).
 - **Optional details:** phone, budget and an attachment sit in a „További részletek” / "More details" disclosure, closed by default on the homepage form. Every one is optional; an empty budget is valid and there is no "not sure yet" option.
 - **Budget ranges:** HUF is the baseline. Values are `under-500k-huf`, `500k-2500k-huf`, `2500k-10m-huf`, `10m-plus-huf`. The Hungarian page shows HUF; the English page shows EUR derived at one fixed planning rate, **400 HUF/EUR** (`src/data/select-options.ts`). The enquiry email shows both. Change the rate in one place and update both locale files with it.
+
+## Site structure
+
+- **Home** (`/`, `/en`): the offer, process, testimonials, selected work, FAQ and the contact form.
+- **Services hub** (`/szolgaltatasok`, `/en/services`) and **four service pages**, one per service, each for a distinct need: what it covers (`pages.servicePages.<id>.scope`), its worked example, the typical timeline where PRODUCT.md has one, the real work in that area, the other services. Automation has no client project, so its page says so and points to the personal example.
+- **Work** (`/portfolio`, `/en/portfolio`): every project, each linking to its service page; service pages link back to their projects.
+- **Case studies** (`/portfolio/<slug>`): only when verified material covers what the client needed, what was built and the outcome. None qualifies yet (Supabase has no problem or result data); add the project to `CASE_STUDIES` and `pages.caseStudies.<slug>` when it does.
+- **Contact** (`/kapcsolat`, `/en/contact`).
+- **Retired:** About (`/rolam`, `/en/about`) redirects permanently to the homepage. About, testimonials and FAQ topics live on the homepage. No legal pages exist yet.
+- **Main navigation:** Services, Work, How I work (the homepage process section) and the contact CTA.
 
 ## Voice
 
@@ -77,7 +87,7 @@ Hero → Services → Process → Testimonials → Selected Work → FAQ → Con
 ## Selected work and the full portfolio
 
 - **Homepage shortlist, „Válogatott munkák” / "Selected work":** a static list of up to three real projects, each a different service, chosen in `src/data/selected-work.ts`. Today: Sugár Mozi (custom web app), Chocoflow (webshop), BarkDate (website). There is no automation client project, so automation is not represented here; the Services automation example is the owner's personal Shopify tool, labelled as such. Each entry shows the service, the project name, the plain-language description and a real image (a screenshot where one exists, otherwise the project's logo card), with a link to the live site.
-- **Full portfolio, `/portfolio` (`/en/portfolio`):** every project in Supabase, with the same descriptions. The homepage reaches it through one quiet „Összes munka” / "All work" text link, never styled like the contact CTA.
+- **Full portfolio, `/portfolio` (`/en/portfolio`):** every project in Supabase, server-rendered, with the same descriptions and a link to each project's service page (`PROJECT_SERVICE` in `src/data/services.ts`). The homepage reaches it through one quiet „Összes munka” / "All work" text link, never styled like the contact CTA.
 - **Project copy lives in the locale files.** `pages.projects.items.<project id>` holds the title and description in both languages and overrides the Supabase text wherever projects render (the homepage list, the portfolio cards and the project modal). Type and status chips are translated under `pages.projects.types` / `status`. A new project falls back to its Supabase text until it gets an entry here.
 - **Description rules:** written for an owner with no technical background, in three moves: what the client needed, what I built, what it lets people do now. No unexplained tool names (Hasura, gRPC, caching, lint rules); a technical term stays only when it means something to the reader (WooCommerce). Team projects say so. Numbers only when the project material supports them.
 

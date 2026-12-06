@@ -1,26 +1,28 @@
-﻿"use client";
+"use client";
 
 import { useState, useEffect } from "react";
 import { AnimatePresence, MotionConfig, motion } from "framer-motion";
 import cn from "classnames";
 import { useTranslations } from "next-intl";
 import { ArrowRight } from "lucide-react";
-import { Button, ButtonLink } from "@/lib/components/ui/button";
+import { Button } from "@/lib/components/ui/button";
+import { Link, usePathname } from "@/i18n/navigation";
 import Logo from "@/lib/components/atoms/Logo";
 import ThemeSwitcher from "@/lib/components/buttons/ThemeSwitcher";
 import LanguageSwitcher from "@/lib/components/buttons/LanguageSwitcher";
-import { NAV_ITEMS_ARRAY } from "@/data/nav-items";
-import { START_PROJECT_CTA } from "@/data/cta";
+import { NAV_ITEMS, type NavItem } from "@/data/nav-items";
 import { MENU_LABELS } from "@/data/menu-labels";
 
 /**
- * home: the homepage variant. Nav items jump to sections on the page and the header CTA is hidden
- * (the page carries its own). The bar sits on brand in both themes: transparent over the brand hero
- * at the top, then a brand-tinted glass once the page scrolls (solid brand-darker without backdrop-filter).
+ * Every page opens on a brand band, so the bar sits on brand in both themes: transparent at the top, then a
+ * brand-tinted glass once the page scrolls (solid brand-darker without backdrop-filter).
+ * home: How I work and the contact CTA jump to sections on the page (#process, #contact); elsewhere they
+ * lead to the homepage section and the Contact page in the active locale.
  */
 export default function Header({ home = false }: { home?: boolean }) {
-  const showCta = !home;
   const t = useTranslations("globals.header");
+  const cta = useTranslations("pages.homepage")("cta");
+  const pathname = usePathname();
 
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
@@ -66,33 +68,44 @@ export default function Header({ home = false }: { home?: boolean }) {
     };
   }, [menuOpen]);
 
-  const hrefOf = (item: (typeof NAV_ITEMS_ARRAY)[number]) =>
-    home ? (item.homeHref ?? item.href) : item.href;
-
   return (
     <MotionConfig reducedMotion="user">
       <header
         className={cn(
           "fixed top-0 right-0 left-0 z-50 border-b transition-[background-color,border-color,backdrop-filter] duration-300 ease-out motion-reduce:transition-none",
-          home && "ycb-header-on-brand text-brand-fg",
-          !scrolled && "bg-transparent border-transparent",
-          scrolled &&
-            (home
-              ? "bg-brand-darker border-brand-fg/10 supports-[backdrop-filter:blur(0)]:bg-brand-darker/75 light:supports-[backdrop-filter:blur(0)]:bg-brand-darker/90 supports-[backdrop-filter:blur(0)]:backdrop-blur-xl supports-[backdrop-filter:blur(0)]:backdrop-saturate-150"
-              : "backdrop-blur-md bg-bg/90 border-line")
+          "ycb-header-on-brand text-brand-fg",
+          scrolled
+            ? "bg-brand-darker border-brand-fg/10 supports-[backdrop-filter:blur(0)]:bg-brand-darker/75 light:supports-[backdrop-filter:blur(0)]:bg-brand-darker/90 supports-[backdrop-filter:blur(0)]:backdrop-blur-xl supports-[backdrop-filter:blur(0)]:backdrop-saturate-150"
+            : "bg-transparent border-transparent"
         )}
       >
         <nav className="px-4 mx-auto max-w-6xl sm:px-6 lg:px-8">
           <div className="flex justify-between items-center h-16 sm:h-20">
-            <Logo onDark={home} />
-            <Navigation translator={t} hrefOf={hrefOf} itemClass={navItemClass(home)} />
-            <ActionBar
-              translator={t}
-              controlClass={home ? onBrandControl : undefined}
-              showCta={showCta}
-              isOpen={menuOpen}
-              onToggle={setMenuOpen}
-            />
+            <Logo onDark />
+            <div className="hidden gap-1 items-center lg:flex">
+              {NAV_ITEMS.map((item) => (
+                <NavLink
+                  key={item.id}
+                  item={item}
+                  home={home}
+                  current={isCurrent(item, pathname)}
+                  className={cn(
+                    "px-4 py-2 text-sm rounded-lg transition-colors duration-200 aria-[current=page]:text-brand-fg",
+                    onBrandControl
+                  )}
+                >
+                  {t(item.labelKey)}
+                </NavLink>
+              ))}
+            </div>
+            <ActionBar translator={t} isOpen={menuOpen} onToggle={setMenuOpen}>
+              {/* Not on the Contact page: the form is already the page. */}
+              {pathname !== "/contact" && (
+                <CtaLink home={home} className="ycb-cta-on-brand">
+                  {cta}
+                </CtaLink>
+              )}
+            </ActionBar>
           </div>
         </nav>
       </header>
@@ -102,7 +115,7 @@ export default function Header({ home = false }: { home?: boolean }) {
           <>
             <motion.div
               key="backdrop"
-              className="fixed inset-0 z-40 backdrop-blur-sm bg-black/60 md:hidden"
+              className="fixed inset-0 z-40 backdrop-blur-sm bg-black/60 lg:hidden"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
@@ -116,7 +129,7 @@ export default function Header({ home = false }: { home?: boolean }) {
               role="dialog"
               aria-modal="true"
               aria-label={t(MENU_LABELS.toggleMenu)}
-              className="flex fixed top-0 bottom-0 left-0 z-50 flex-col w-72 border-r bg-bg border-line md:hidden"
+              className="flex fixed top-0 bottom-0 left-0 z-50 flex-col w-72 border-r bg-bg border-line lg:hidden"
               initial={{ x: "-100%" }}
               animate={{ x: 0 }}
               exit={{ x: "-100%" }}
@@ -127,31 +140,25 @@ export default function Header({ home = false }: { home?: boolean }) {
               </div>
 
               <nav className="flex overflow-y-auto flex-col flex-1 gap-1 px-4 py-6">
-                {NAV_ITEMS_ARRAY.map((item) => (
-                  <a
-                    key={item.href}
-                    href={hrefOf(item)}
+                {NAV_ITEMS.map((item) => (
+                  <NavLink
+                    key={item.id}
+                    item={item}
+                    home={home}
+                    current={isCurrent(item, pathname)}
                     onClick={() => setMenuOpen(false)}
-                    className="px-4 py-3 text-sm font-medium rounded-xl transition-colors text-fg-secondary hover:text-fg-primary hover:bg-secondary/15"
+                    className="flex items-center min-h-11 px-4 py-3 text-sm font-medium rounded-xl transition-colors text-fg-secondary hover:text-fg-primary hover:bg-secondary/15 aria-[current=page]:text-fg-primary aria-[current=page]:bg-secondary/15"
                   >
                     {t(item.labelKey)}
-                  </a>
+                  </NavLink>
                 ))}
               </nav>
 
               <div className="px-4 pb-8 shrink-0">
-                {showCta && START_PROJECT_CTA.action === "link" && (
-                  <ButtonLink
-                    href={START_PROJECT_CTA.href}
-                    size="lg"
-                    style="pill"
-                    onClick={() => setMenuOpen(false)}
-                    icon={<ArrowRight className="w-4 h-4" />}
-                    iconPosition="after"
-                    className="w-full text-brand-fg bg-brand hover:bg-brand-dark active:bg-brand-darker"
-                  >
-                    {t(START_PROJECT_CTA.labelKey)}
-                  </ButtonLink>
+                {pathname !== "/contact" && (
+                  <CtaLink home={home} onClick={() => setMenuOpen(false)} className="w-full ycb-cta-primary">
+                    {cta}
+                  </CtaLink>
                 )}
               </div>
             </motion.div>
@@ -164,31 +171,52 @@ export default function Header({ home = false }: { home?: boolean }) {
 
 type TranslatorProps = { translator: (key: string) => string };
 
-// Header controls on the homepage sit on brand in both themes, so they use brand-fg instead of the theme's fg tokens.
+// Header controls sit on brand in both themes, so they use brand-fg instead of the theme's fg tokens.
 const onBrandControl = "bg-transparent text-brand-fg/80 hover:text-brand-fg hover:bg-brand-fg/10";
-const navItemClass = (home: boolean) =>
-  home ? onBrandControl : "text-fg-muted light:text-fg-secondary hover:text-fg-primary hover:bg-secondary/15";
 
-function Navigation({
-  translator,
-  hrefOf,
-  itemClass,
-}: TranslatorProps & {
-  hrefOf: (item: (typeof NAV_ITEMS_ARRAY)[number]) => string;
-  itemClass: string;
-}) {
-  return (
-    <div className="hidden gap-1 items-center md:flex">
-      {NAV_ITEMS_ARRAY.map((item) => (
-        <a
-          key={item.href}
-          href={hrefOf(item)}
-          className={cn("px-4 py-2 text-sm rounded-lg transition-colors duration-200", itemClass)}
-        >
-          {translator(item.labelKey)}
-        </a>
-      ))}
-    </div>
+// A nav item is current on its own page and below it (a service page counts as Services).
+const isCurrent = (item: NavItem, pathname: string) =>
+  typeof item.href === "string" && item.href !== "/" && (pathname === item.href || pathname.startsWith(`${item.href}/`));
+
+function NavLink({
+  item,
+  home,
+  current,
+  ...props
+}: { item: NavItem; home: boolean; current: boolean } & Omit<React.ComponentProps<"a">, "href">) {
+  const ariaCurrent = current ? ("page" as const) : undefined;
+  return home && item.homeHref ? (
+    <a href={item.homeHref} aria-current={ariaCurrent} {...props} />
+  ) : (
+    <Link href={item.href} aria-current={ariaCurrent} {...props} />
+  );
+}
+
+/** The contact CTA: the homepage form (#contact) on the homepage, the Contact page elsewhere. */
+function CtaLink({
+  home,
+  className,
+  children,
+  onClick,
+}: { home: boolean; className?: string; children: React.ReactNode; onClick?: () => void }) {
+  const classes = cn(
+    "inline-flex gap-2 justify-center items-center min-h-11 px-5 rounded-full text-sm font-medium transition-colors",
+    className
+  );
+  const content = (
+    <>
+      {children}
+      <ArrowRight aria-hidden="true" className="size-4 shrink-0" />
+    </>
+  );
+  return home ? (
+    <a href="#contact" onClick={onClick} className={classes}>
+      {content}
+    </a>
+  ) : (
+    <Link href="/contact" onClick={onClick} className={classes}>
+      {content}
+    </Link>
   );
 }
 
@@ -196,39 +224,26 @@ function ActionBar({
   isOpen,
   onToggle,
   translator,
-  showCta,
-  controlClass,
+  children,
 }: TranslatorProps & {
-  showCta: boolean;
   isOpen: boolean;
   onToggle: (isOpen: boolean) => void;
-  controlClass?: string;
+  children: React.ReactNode;
 }) {
   return (
     <>
-      <div className="hidden gap-4 items-center md:flex">
+      <div className="hidden gap-4 items-center lg:flex">
         <div className="flex items-center gap-1.5">
-          <ThemeSwitcher className={controlClass} />
-          <LanguageSwitcher className={controlClass} />
+          <ThemeSwitcher className={onBrandControl} />
+          <LanguageSwitcher className={onBrandControl} />
         </div>
-        {showCta && START_PROJECT_CTA.action === "link" && (
-          <ButtonLink
-            href={START_PROJECT_CTA.href}
-            size="lg"
-            style="pill"
-            icon={<ArrowRight className="w-4 h-4" />}
-            iconPosition="after"
-            className="text-brand-fg bg-brand hover:bg-brand-dark active:bg-brand-darker"
-          >
-            {translator(START_PROJECT_CTA.labelKey)}
-          </ButtonLink>
-        )}
+        {children}
       </div>
 
-      <div className="flex gap-1 items-center md:hidden">
+      <div className="flex gap-1 items-center lg:hidden">
         {/* 44px touch targets on phones */}
-        <ThemeSwitcher className={cn(controlClass, "size-11")} />
-        <LanguageSwitcher className={cn(controlClass, "data-[size=sm]:size-11")} />
+        <ThemeSwitcher className={cn(onBrandControl, "size-11")} />
+        <LanguageSwitcher className={cn(onBrandControl, "data-[size=sm]:size-11")} />
         <Button
           variant="ghost"
           size="icon"
@@ -237,7 +252,7 @@ function ActionBar({
           aria-label={translator(MENU_LABELS.toggleMenu)}
           aria-expanded={isOpen}
           aria-controls="mobile-menu"
-          className={cn("size-11", controlClass ?? "text-fg-muted hover:text-fg-primary hover:bg-secondary/15")}
+          className={cn("size-11", onBrandControl)}
         />
       </div>
     </>

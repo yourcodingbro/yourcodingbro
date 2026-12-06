@@ -59,7 +59,7 @@ export default async function Hero() {
           {t("support")}
         </p>
 
-        <HomeCta tone="onBrand" className="mt-10" />
+        <HomeCta className="mt-10" />
         <p className="mt-4 max-w-[48ch] text-sm sm:text-base text-complementary-light">
           {t("note")}
         </p>

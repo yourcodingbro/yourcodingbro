@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import type { FAQPage, WithContext } from "schema-dts";
 import { getTranslations } from "next-intl/server";
-import { routing } from "@/i18n/routing";
+import { routing, type Locale } from "@/i18n/routing";
+import { absoluteUrl } from "@/lib/seo";
 import Header from "@/lib/layout/Header";
 import Footer from "@/lib/layout/Footer";
 import Hero from "@/lib/layout/sections/Hero";
@@ -43,7 +44,7 @@ export async function generateMetadata({
     openGraph: {
       title,
       description,
-      url: `${BASE_URL}/${locale}`,
+      url: absoluteUrl(locale as Locale, "/"),
       siteName: "YourCodingBro",
       locale: ogLocale,
       alternateLocale: routing.locales
@@ -67,13 +68,12 @@ export async function generateMetadata({
         "max-snippet": -1,
       },
     },
+    // Self-canonical and reciprocal hreflang; x-default is the unprefixed URL, which detects the visitor's language.
     alternates: {
-      canonical: `${BASE_URL}/${locale}`,
+      canonical: absoluteUrl(locale as Locale, "/"),
       languages: {
-        ...Object.fromEntries(
-          routing.locales.map((l) => [l, `${BASE_URL}/${l}`])
-        ),
-        "x-default": `${BASE_URL}/en`,
+        ...Object.fromEntries(routing.locales.map((l) => [l, absoluteUrl(l, "/")])),
+        "x-default": absoluteUrl(routing.defaultLocale, "/"),
       },
     },
   };
@@ -126,8 +126,9 @@ export default async function Home({
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
       />
+      <div className="ycb-home contents">
       <Header home />
-      <main className="ycb-home">
+      <main>
         <Hero />
         <Services />
         <Process />
@@ -139,6 +140,7 @@ export default async function Home({
       {process.env.CONTACT_EMAIL && (
         <Footer contactEmail={process.env.CONTACT_EMAIL} />
       )}
+      </div>
     </>
   );
 }

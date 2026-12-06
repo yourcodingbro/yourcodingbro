@@ -2,13 +2,10 @@
   "globals": {
     "header": {
       "navLinks": {
-        "whyUs": "About",
         "services": "Services",
         "work": "Work",
-        "testimonials": "Testimonials",
-        "contact": "Contact"
+        "howIWork": "How I work"
       },
-      "startProject": "Get a quote",
       "toggleMenu": "Toggle menu",
       "languageLabel": "Language"
     },
@@ -16,7 +13,6 @@
       "description": "I build websites, webshops, automations and web apps for small businesses, and you work with me directly.",
       "servicesTitle": "Services",
       "contactTitle": "Contact",
-      "startProject": "Start a project",
       "copyright": "© {year} YourCodingBro. All rights reserved.",
       "managePreferences": "Manage cookie preferences"
     },
@@ -55,10 +51,10 @@
   "pages": {
     "homepage": {
       "seo": {
-        "title": "YourCodingBro — Websites, webshops and automations for small businesses",
+        "title": "Websites, webshops and automations for small businesses | YourCodingBro",
         "description": "I'm Viktor, an independent developer. I build websites, webshops, automations and custom web apps for small and medium-sized businesses, and you work with me directly.",
         "ogLocale": "en_US",
-        "keywords": "freelance developer, web development, Next.js developer, full-stack developer, automation, MVP development, React developer, TypeScript, SaaS development, web app developer"
+        "keywords": "website development, webshop development, business process automation, custom web app development, small business website, independent web developer"
       },
       "hero": {
         "title": "<line>Let customers find you <mark>more easily</mark>.</line> <line>Spend less time on manual work.</line>",
@@ -85,54 +81,6 @@
         ]
       },
       "services": {
-        "title": "Services built around ",
-        "titleHighlight": "your goals",
-        "description": "Three focused offerings — each designed to deliver tangible value without the overhead of a larger agency.",
-        "items": [
-          {
-            "title": "Workflow Automation",
-            "tagline": "Save hours every week",
-            "description": "I design and build automated workflows that eliminate repetitive work, connect your tools, and let your team focus on what actually matters.",
-            "bullets": [
-              "Internal process automation",
-              "API & webhook integrations",
-              "Scheduled jobs & triggers",
-              "Custom internal dashboards",
-              "Notification & alert pipelines",
-              "Data sync & ETL workflows"
-            ]
-          },
-          {
-            "title": "Full-Stack Development",
-            "tagline": "From idea to production",
-            "description": "Full-stack applications built to scale — from polished landing pages to complex SaaS products, pixel-perfect and production-ready.",
-            "bullets": [
-              "MVP building & rapid prototyping",
-              "UI/UX development",
-              "API development & third-party integrations",
-              "Database design",
-              "Deployment (CI/CD)",
-              "Legacy tool modernisation",
-              "Performance audits & optimisation",
-              "Technical consultation"
-            ]
-          },
-          {
-            "title": "Tutoring",
-            "tagline": "Learn at your pace",
-            "description": "1-on-1 coding sessions tailored to your level and goals — whether you're just starting out or levelling up to land your next role.",
-            "bullets": [
-              "Development fundamentals",
-              "React, TypeScript & modern JavaScript",
-              "System design & architecture basics",
-              "Building your first project end-to-end",
-              "Code reviews & best practices",
-              "Interview prep & career coaching"
-            ]
-          }
-        ],
-        "seeMore": "See more",
-        "showLess": "Show less",
         "homeTitle": "Four ways I can help",
         "homeDescription": "Pick the one you need, or combine them. You work with me directly, and the code is yours when it's done.",
         "homeItems": [
@@ -226,19 +174,10 @@
               ]
             }
           }
-        ]
-      },
-      "portfolio": {
-        "title": "Proof is ",
-        "titleHighlight": "in the results.",
-        "description": "Real products, shipped for real clients — browse the work",
-        "error": "I couldn't load the projects just now.",
-        "goToSlide": "Go to slide {number}"
+        ],
+        "more": "{service} in detail"
       },
       "socialProof": {
-        "title": "Hear it from ",
-        "titleHighlight": "the clients",
-        "description": "Don't just take my word for it — here's what they say",
         "testimonials": [
           {
             "quote": "Brilliant, unlike most of the responses to this job, Viktor understood the need and was able to get it done very quickly… went above and beyond and provided additional options as well!",
@@ -320,10 +259,6 @@
         ]
       },
       "contact": {
-        "badge": "Let's build together",
-        "title": "Got a project? ",
-        "titleHighlight": "Let's talk.",
-        "description": "Tell me what you're building and I'll get back to you within {hours} hours with a plan and estimate. No pushy sales calls.",
         "perks": [
           {
             "id": "responseTime",
@@ -338,7 +273,7 @@
           {
             "id": "nda",
             "icon": "🔒",
-            "text": "NDA available on request"
+            "text": "A confidentiality agreement (NDA) on request"
           },
           {
             "id": "availability",
@@ -415,7 +350,12 @@
           }
         },
         "homeTitle": "Tell me about your project",
-        "homeDescription": "Write a few lines about what you need. I'll reply to set up a short, no-obligation call."
+        "homeDescription": "Write a few lines about what you need. I'll reply to set up a short, no-obligation call.",
+        "seo": {
+          "title": "Contact: tell me about your project",
+          "description": "Write a few lines about what you need. I'll reply within 48 hours to set up a short, no-obligation call."
+        },
+        "breadcrumb": "Contact"
       },
       "cta": "Let's talk about it",
       "process": {
@@ -495,6 +435,90 @@
           "description": "Mentortools is an online course platform in active use, and its screens needed a redesign without interrupting the people using it. I'm reworking the screens users see so they're clearer and easier to use. I work closely with their back-end team, so each update goes live while the platform keeps running."
         }
       }
+    },
+    "subpage": {
+      "home": "Home",
+      "breadcrumbLabel": "Breadcrumb"
+    },
+    "servicesHub": {
+      "seo": {
+        "title": "Services: websites, webshops, automation and web apps",
+        "description": "Four ways I help small businesses: websites, webshops, business process automation and custom web apps. See what each one covers and the work behind it."
+      },
+      "title": "Websites, webshops, automations and custom web apps",
+      "breadcrumb": "Services",
+      "process": "Every project follows the same four steps, from the first conversation to handover. <link>See how I work</link>."
+    },
+    "servicePage": {
+      "services": "Services",
+      "scopeTitle": "What I can build for you",
+      "timeline": "Typical timeline",
+      "process": "Before anything starts, you get a written proposal with the scope, the price and a firm timeline. <link>See how I work</link>.",
+      "workTitle": "Work in this area",
+      "noWork": {
+        "automation": "There's no client project to show here yet. The example above is a tool I built for myself.",
+        "other": "There's no client project to show here yet."
+      },
+      "otherTitle": "Other services"
+    },
+    "servicePages": {
+      "automation": {
+        "title": "Business process automation for small businesses",
+        "description": "I connect the tools you already use and automate repetitive steps, so nobody has to retype orders, invoices and reports. You work with me directly, from the first conversation to handover.",
+        "scope": [
+          "Connecting the tools you already use, so data moves between them on its own",
+          "Processing orders and invoices without retyping them",
+          "Filling in spreadsheets and putting reports together automatically",
+          "Keeping data in sync between systems, and running tasks on a schedule",
+          "AI where it actually helps"
+        ]
+      },
+      "website": {
+        "title": "Website development for small businesses",
+        "description": "Company websites, portfolios and blogs built to be found in search, which you update yourself in a simple editor. A small website typically takes 1–2 weeks.",
+        "scope": [
+          "Company websites, portfolios and blogs",
+          "Built to be found in search",
+          "Text and images you change yourself, in a simple editor",
+          "Redesigning an existing site, or moving it to a new system"
+        ]
+      },
+      "ecommerce": {
+        "title": "Ecommerce development for small businesses",
+        "description": "Online stores built around how you sell, from catalogue to checkout, preorders included. Payment, shipping, stock and invoicing connect to the tools you already use.",
+        "scope": [
+          "Catalogue, basket and checkout",
+          "Preorders, when you sell before the stock arrives",
+          "Payment, shipping, stock and invoicing connected to the tools you use",
+          "Speeding up an existing webshop"
+        ]
+      },
+      "custom": {
+        "title": "Custom web app development",
+        "description": "When off-the-shelf tools don't fit: the first version of your own software product, a marketplace, a course platform, an internal tool or software on your own hardware. A first version typically takes 4–6 weeks.",
+        "scope": [
+          "The first version of your own software product",
+          "Marketplaces and course platforms",
+          "Internal tools built around how your business works",
+          "Software that runs on your own hardware"
+        ]
+      }
+    },
+    "portfolioPage": {
+      "seo": {
+        "title": "Work: client projects",
+        "description": "Client projects I've worked on, from a cinema's ticket booking to a faster webshop. For each one: what the client needed, what was built and what it lets people do now."
+      },
+      "title": "Projects I've worked on",
+      "intro": "Websites, webshops and web apps for real clients. Each one says what the client needed, what was built and what it lets people do now.",
+      "breadcrumb": "Work",
+      "error": "I couldn't load the projects just now. Please try again later."
+    },
+    "caseStudy": {
+      "problem": "What the client needed",
+      "built": "What I built",
+      "outcome": "What changed",
+      "service": "Service: {service}"
     }
   }
 }

@@ -1,29 +1,17 @@
-import { Navigation, NavigationItem } from "@/types/common";
+import type { ComponentProps } from "react";
+import type { Link } from "@/i18n/navigation";
 
-export const NAV_ITEMS: Navigation = {
-  about: {
-    href: "/about",
-    labelKey: "navLinks.whyUs",
-  },
-  services: {
-    href: "/services",
-    homeHref: "#services",
-    labelKey: "navLinks.services",
-  },
-  portfolio: {
-    href: "/portfolio",
-    homeHref: "#portfolio",
-    labelKey: "navLinks.work",
-  },
-  testimonials: {
-    href: "#testimonials",
-    labelKey: "navLinks.testimonials",
-  },
-  contact: {
-    href: "/contact",
-    homeHref: "#contact",
-    labelKey: "navLinks.contact",
-  },
-} as const;
+export type NavItem = {
+  id: string;
+  href: ComponentProps<typeof Link>["href"];
+  /** Same-page anchor used instead of href on the homepage. */
+  homeHref?: string;
+  labelKey: string;
+};
 
-export const NAV_ITEMS_ARRAY: NavigationItem[] = Object.values(NAV_ITEMS);
+/** Main navigation, in globals.header.navLinks. The contact CTA sits beside it (see Header). */
+export const NAV_ITEMS: NavItem[] = [
+  { id: "services", href: "/services", labelKey: "navLinks.services" },
+  { id: "work", href: "/portfolio", labelKey: "navLinks.work" },
+  { id: "process", href: { pathname: "/", hash: "process" }, homeHref: "#process", labelKey: "navLinks.howIWork" },
+];

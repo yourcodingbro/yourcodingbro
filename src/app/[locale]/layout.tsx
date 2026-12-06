@@ -5,8 +5,8 @@ import { Geist, Geist_Mono } from "next/font/google";
 import { ThemeProvider } from "next-themes";
 import { Analytics } from "@vercel/analytics/next";
 import CookieConsentBanner from "@/lib/components/banners/CookieConsentBanner";
-import QueryProvider from "@/lib/providers/QueryProvider";
 import { routing } from "@/i18n/routing";
+import { BASE_URL } from "@/config";
 import "../globals.css";
 
 const geistSans = Geist({
@@ -20,6 +20,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(BASE_URL),
   title: {
     default: "YourCodingBro",
     template: "%s | YourCodingBro",
@@ -67,7 +68,7 @@ export default async function RootLayout({
             defaultTheme="dark"
             enableSystem
           >
-            <QueryProvider>{children}</QueryProvider>
+            {children}
             <CookieConsentBanner />
           </ThemeProvider>
         </NextIntlClientProvider>

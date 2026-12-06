@@ -2,6 +2,7 @@
 
 import { useLocale, useTranslations } from "next-intl";
 import { Globe } from "lucide-react";
+import { useParams } from "next/navigation";
 import { usePathname, useRouter } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
 import {
@@ -22,6 +23,7 @@ export default function LanguageSwitcher({ className }: { className?: string }) 
   const locale = useLocale();
   const router = useRouter();
   const pathname = usePathname();
+  const params = useParams();
   const t = useTranslations("globals.header");
 
   return (
@@ -29,9 +31,11 @@ export default function LanguageSwitcher({ className }: { className?: string }) 
       value={locale}
       onValueChange={(value) => {
         if (value) {
-          router.replace(pathname, {
-            locale: value as (typeof routing.locales)[number],
-          });
+          router.replace(
+            // @ts-expect-error -- the params always belong to the current pathname (next-intl's documented pattern)
+            { pathname, params },
+            { locale: value as (typeof routing.locales)[number] }
+          );
         }
       }}
     >

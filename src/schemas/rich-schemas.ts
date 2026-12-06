@@ -1,11 +1,12 @@
 ﻿import { getTranslations } from "next-intl/server";
 import { Person, Service, WebSite, WithContext } from "schema-dts";
 import {
-  BASE_URL,
   PERSON_ID,
   SERVICE_ID,
   WEBSITE_ID,
 } from "@/config";
+import type { Locale } from "@/i18n/routing";
+import { absoluteUrl } from "@/lib/seo";
 
 export async function getWebsiteSchema(
   locale: string
@@ -18,7 +19,7 @@ export async function getWebsiteSchema(
     "@id": WEBSITE_ID,
     name: "YourCodingBro",
     alternateName: "YCB",
-    url: `${BASE_URL}/${locale}`,
+    url: absoluteUrl(locale as Locale, "/"),
     description: t("description"),
   };
 }
@@ -33,7 +34,7 @@ export async function getPersonSchema(
     "@type": "Person",
     "@id": PERSON_ID,
     name: "Viktor Nagy",
-    url: `${BASE_URL}/${locale}`,
+    url: absoluteUrl(locale as Locale, "/"),
     // image: `${BASE_URL}/images/viktor-nagy.jpg`,
     jobTitle: "Freelance Full-Stack Developer",
     description: t("description"),
@@ -64,7 +65,7 @@ export async function getServiceSchema(
     "@type": "Service",
     "@id": SERVICE_ID,
     name: "YourCodingBro",
-    url: `${BASE_URL}/${locale}#services`,
+    url: absoluteUrl(locale as Locale, "/services"),
     description: t("description"),
     provider: {
       "@id": PERSON_ID,
