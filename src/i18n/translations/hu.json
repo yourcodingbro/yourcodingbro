@@ -1,0 +1,501 @@
+{
+  "globals": {
+    "header": {
+      "navLinks": {
+        "services": "Szolgáltatások",
+        "work": "Munkáim",
+        "howIWork": "Így dolgozom"
+      },
+      "toggleMenu": "Menü megnyitása",
+      "languageLabel": "Nyelv"
+    },
+    "footer": {
+      "description": "Weboldalakat, webshopokat, automatizálásokat és webalkalmazásokat készítek kisebb cégeknek, és közvetlenül velem dolgozol.",
+      "servicesTitle": "Szolgáltatások",
+      "contactTitle": "Kapcsolat",
+      "copyright": "© {year} YourCodingBro. Minden jog fenntartva.",
+      "managePreferences": "Sütibeállítások kezelése"
+    },
+    "cookieConsent": {
+      "consentModal": {
+        "title": "Adataid védelme fontos számunkra",
+        "description": "Sütiket használunk a weboldal megfelelő működéséhez, valamint – a hozzájárulásoddal – a látogatottság elemzéséhez, hogy jobb felhasználói élményt nyújthassunk.",
+        "acceptAllBtn": "Mindet elfogadom",
+        "acceptNecessaryBtn": "Csak a szükségeseket",
+        "showPreferencesBtn": "Beállítások kezelése"
+      },
+      "preferencesModal": {
+        "title": "Süti beállítások",
+        "acceptAllBtn": "Mindet elfogadom",
+        "acceptNecessaryBtn": "Csak a szükségeseket",
+        "savePreferencesBtn": "Beállítások mentése",
+        "closeIconLabel": "Bezárás",
+        "sections": {
+          "usage": {
+            "title": "Hogyan használjuk a sütiket",
+            "description": "A sütik kis méretű szöveges fájlok, amelyeket az eszközödön tárolunk, amikor meglátogatod az oldalt. Segítenek a weboldal alapvető működésében, megjegyzik a beállításaidat, és — ha engedélyezed — segítenek megérteni, hogyan használják a látogatók az oldalt, így folyamatosan fejleszteni tudjuk azt. A döntésedet bármikor módosíthatod az alábbi kapcsolókkal."
+          },
+          "necessary": {
+            "title": "Feltétlenül szükséges sütik",
+            "badge": "Mindig aktív",
+            "description": "Ezek a sütik elengedhetetlenek a weboldal megfelelő működéséhez, ezért nem kikapcsolhatók."
+          },
+          "analytics": {
+            "title": "Analitikai sütik",
+            "description": "Segítenek megérteni, hogyan lépnek interakcióba a látogatók a weboldallal, teljesen anonim adatok gyűjtésével."
+          }
+        }
+      }
+    }
+  },
+  "pages": {
+    "homepage": {
+      "seo": {
+        "title": "Weboldalak, webshopok és automatizálások kisebb cégeknek | YourCodingBro",
+        "description": "Viktor vagyok, független fejlesztő. Weboldalakat, webshopokat, automatizálásokat és egyedi webes alkalmazásokat készítek kis- és középvállalkozásoknak, és közvetlenül velem dolgozol.",
+        "ogLocale": "hu_HU",
+        "keywords": "weboldal készítés, webshop készítés, üzleti folyamatok automatizálása, egyedi webalkalmazás fejlesztés, kisvállalkozás weboldal, független webfejlesztő"
+      },
+      "hero": {
+        "title": "<line><mark>Könnyebben</mark> találjanak meg az ügyfeleid.</line>",
+        "support": "Weboldalakat és webshopokat készítek kisvállalkozásoknak. Automatizálom az ismétlődő lépéseket, vagy készítek hozzá egyedi felületet.",
+        "note": "Elég, ha elmondod, min szeretnél változtatni.",
+        "linksLabel": "Szolgáltatások",
+        "links": [
+          {
+            "id": "automation",
+            "label": "Automatizálás"
+          },
+          {
+            "id": "website",
+            "label": "Weboldal"
+          },
+          {
+            "id": "ecommerce",
+            "label": "Webshop"
+          },
+          {
+            "id": "custom",
+            "label": "Egyedi fejlesztés"
+          }
+        ]
+      },
+      "services": {
+        "homeTitle": "Négy dolog, amiben segíteni tudok",
+        "homeDescription": "Válaszd azt, amelyikre szükséged van, vagy kombináld őket. Közvetlenül velem dolgozol, és a kész munka kódja a tiéd.",
+        "homeItems": [
+          {
+            "id": "automation",
+            "title": "Üzleti folyamatok automatizálása",
+            "description": "Összekötöm a már használt eszközeidet, és automatizálom az ismétlődő lépéseket, ahol hasznos, mesterséges intelligenciával is, így senkinek nem kell többé kézzel átmásolnia a rendeléseket, számlákat és riportokat.",
+            "example": {
+              "title": "Email címek gyűjtése Shopify webshopokból",
+              "rows": [
+                [
+                  "Webshopok átnézése",
+                  "Az eszköz végigmegy a megadott Shopify-webshopok listáján"
+                ],
+                [
+                  "Email címek gyűjtése",
+                  "Kigyűjti az oldalakon nyilvánosan megadott kapcsolati email címeket"
+                ],
+                [
+                  "Mentés Excelbe",
+                  "A weboldal címe és az email cím egy sorba kerül"
+                ]
+              ]
+            }
+          },
+          {
+            "id": "website",
+            "title": "Weboldal fejlesztés",
+            "description": "Céges weboldalak, portfóliók és blogok kis- és középvállalkozásoknak, úgy felépítve, hogy a keresőkben is rád találjanak. A szövegeket és képeket te magad cseréled, nem kell minden módosításhoz fejlesztőt hívnod.",
+            "example": {
+              "title": "Saját kezűleg szerkeszthető weboldal",
+              "rows": [
+                ["Oldalak", "Főoldal, szolgáltatások, referenciák, kapcsolat"],
+                [
+                  "Szerkesztés",
+                  "Te vagy a csapatod, egy egyszerű szerkesztőfelületen"
+                ],
+                ["Indulás", "Keresőbarát, a saját domaineden"]
+              ]
+            }
+          },
+          {
+            "id": "ecommerce",
+            "title": "Webshop fejlesztés",
+            "description": "Webáruházak ahhoz igazítva, ahogyan értékesítesz, a katalógustól a fizetésig, előrendeléssel is. A számlázás, a készlet és a szállítás a már használt eszközeidhez kapcsolódik.",
+            "example": {
+              "title": "Előrendelős webáruház",
+              "rows": [
+                ["Termék", "Márciusban szállítjuk, foglald le most"],
+                [
+                  "Fizetés",
+                  "Kártyás fizetés, szem előtt az előrendelési feltételekkel"
+                ],
+                ["Teljesítés", "A rendelések várnak, amíg megérkezik a készlet"]
+              ]
+            }
+          },
+          {
+            "id": "custom",
+            "title": "Egyedi webalkalmazás fejlesztés",
+            "description": "Ha a kész megoldások nem illenek hozzád: a saját szoftvertermék első verziója, piactér, kurzusplatform, belső eszköz vagy a saját hardvereden futó szoftver.",
+            "example": {
+              "title": "Online kurzusplatform (LMS)",
+              "rows": [
+                ["Tanulók", "Regisztrálnak, fizetnek és követik a leckéket"],
+                [
+                  "Oktatók",
+                  "Feltöltik a kurzusokat, és látják a tanulók haladását"
+                ],
+                [
+                  "Első verzió",
+                  "Jellemzően 4–6 hét alatt élesben, utána veled együtt bővül"
+                ]
+              ]
+            }
+          }
+        ],
+        "more": "Részletek"
+      },
+      "socialProof": {
+        "testimonials": [
+          {
+            "quote": "Zseniális volt! A legtöbb jelentkezővel ellentétben Viktor azonnal megértette az igényt, és rendkívül gyorsan megvalósította… ráadásul a vártnál is többet nyújtott, és további hasznos opciókat is javasolt!",
+            "author": "Mike",
+            "role": "Alapító, DBCode",
+            "avatar": "M",
+            "stars": 5,
+            "isTranslated": true
+          },
+          {
+            "quote": "4,5 éven keresztül dolgoztunk együtt. Ez idő alatt hihetetlen elhivatottságot mutatott a feladatai iránt, és folyamatosan fejleszteni akarta a tudását. Munkamorálja és pozitív hozzáállása miatt bármely projekt értékes tagja. Szívből ajánlom őt!",
+            "author": "Ferenc",
+            "role": "CIO, Magyar Közút",
+            "avatar": "F",
+            "stars": 5,
+            "isTranslated": false
+          },
+          {
+            "quote": "Viktor kiváló frontend, backend és grafikai szakember. Nagy teherbírással, megbízhatósággal és mélyreható programozói tudással rendelkezik. Kiemelkedő önállósággal és kreativitással valósítja meg a feladatokat, mindig határidőre vagy még azelőtt.",
+            "author": "András",
+            "role": "CEO, Etheron Systems",
+            "avatar": "A",
+            "stars": 5,
+            "isTranslated": false
+          },
+          {
+            "quote": "Viktor kivételes mentor volt, megtanította nekem a frontend fejlesztés legjobb gyakorlatait. A reszponzív felületek tervezésében és kivitelezésében szerzett tudása felbecsülhetetlen volt számomra. Közös kódolások és kódfelülvizsgálatok során segített elérni a legmagasabb minőségi szintet. Nagyon ajánlom őt mindenkinek!",
+            "author": "Enikő",
+            "role": "Frontend fejlesztő",
+            "avatar": "E",
+            "stars": 5,
+            "kind": "mentorship",
+            "isTranslated": false
+          }
+        ],
+        "homeTitle": "Mit mondanak az ügyfeleim?",
+        "homeDescription": "Három ügyfél véleménye",
+        "ctaLead": "Ha te is ilyen segítséget keresel, az első lépés egy rövid beszélgetés.",
+        "translatedLabel": "Fordítás"
+      },
+      "work": {
+        "title": "Válogatott munkák",
+        "description": "Három valós ügyfélprojekt, mindegyik másfajta munka.",
+        "allWork": "Összes munka",
+        "visit": "Megnézem: {host}",
+        "newTab": "(új lapon nyílik meg)",
+        "imageAlt": {
+          "4880cee2-fc96-451a-ac57-9ab72b104574": "A Sugár Mozi foglalási oldalai asztali képernyőn és telefonokon."
+        }
+      },
+      "faq": {
+        "title": "Mielőtt megkérdeznéd",
+        "description": "Válaszok arra, amit az érdeklődők az első beszélgetés előtt általában megkérdeznek.",
+        "items": [
+          {
+            "question": "„Az egyedi szoftver messze meghaladja a büdzsémet”",
+            "answer": "Nem minden projekthez kell nagy költségkeret. Az ár attól függ, mire van szükséged, mennyire összetett, és mennyi mindent kell megépíteni. Ha a teljes változat most nem fér bele a keretedbe, sokszor egy kisebb első lépéssel tudok indulni, ami önmagában is hasznos, és később bővíthetjük."
+          },
+          {
+            "question": "„Nem akarok hónapokat várni”",
+            "answer": "Én sem. A kis és közepes méretű projektek sokszor néhány hét alatt elkészülnek. Az első beszélgetés után írásos ajánlatot kapsz reális ütemtervvel, így még az aláírás előtt tudod, mire számíthatsz."
+          },
+          {
+            "question": "„Csak egy ötletem van”",
+            "answer": "Nem kell specifikáció ahhoz, hogy megkeress. Sok projekt egy ötletként indul. A fejlesztés előtt segítek eldönteni, mit építsünk, mi tartozzon bele, és milyen technikai megoldás illik hozzá."
+          },
+          {
+            "question": "„Nem akarok rögtön az elején elköteleződni”",
+            "answer": "Nem is kell. Az első beszélgetés arra való, hogy megértsem a projektedet, válaszoljak a kérdéseidre, és kiderüljön, illünk-e egymáshoz. Semmit nem írsz alá, amíg el nem fogadsz egy ajánlatot."
+          },
+          {
+            "question": "„Már van egy meglévő projektem”",
+            "answer": "Semmi gond. Át tudok venni meglévő kódot, dolgozhatok a jelenlegi csapatoddal, javíthatok hibákat, új funkciókat adhatok hozzá, vagy modernizálhatom a régebbi kódot. Nem kell elölről kezdened."
+          },
+          {
+            "question": "„Az átadás után is elérlek?”",
+            "answer": "Igen, az átadás után is elérsz. Ha rendszeres támogatásra van szükséged, megállapodhatunk havi keretben. Ha később egy új funkciót szeretnél, arra külön is kérhetsz ajánlatot."
+          }
+        ]
+      },
+      "contact": {
+        "perks": [
+          {
+            "id": "responseTime",
+            "icon": "⚡",
+            "text": "Válasz {hours} órán belül"
+          },
+          {
+            "id": "scope",
+            "icon": "📋",
+            "text": "Ingyenes konzultáció"
+          },
+          {
+            "id": "nda",
+            "icon": "🔒",
+            "text": "Kérésre titoktartási megállapodás készítése"
+          },
+          {
+            "id": "availability",
+            "icon": "🚀",
+            "text": "Azonnali kezdés"
+          }
+        ],
+        "success": {
+          "title": "Üzenet elküldve!",
+          "description": "Köszönöm a megkeresést! {hours} órán belül jelentkezem a következő lépésekkel.",
+          "sendAnother": "Új üzenet küldése"
+        },
+        "rateLimited": {
+          "title": "Várj néhány percet",
+          "defaultMessage": "Rövid idő alatt több üzenetet küldtél. Próbáld újra néhány perc múlva.",
+          "backToForm": "Vissza az űrlaphoz"
+        },
+        "form": {
+          "name": {
+            "label": "Neved",
+            "placeholder": "Kovács János"
+          },
+          "email": {
+            "label": "Email címed",
+            "placeholder": "janos@ceg.hu"
+          },
+          "budget": {
+            "label": "Költségkeret (nem kötelező)",
+            "placeholder": "Válassz egy sávot",
+            "options": [
+              {
+                "value": "under-500k-huf",
+                "label": "500 000 HUF alatt"
+              },
+              {
+                "value": "500k-2500k-huf",
+                "label": "500 000 – 2 500 000 HUF"
+              },
+              {
+                "value": "2500k-10m-huf",
+                "label": "2 500 000 – 10 000 000 HUF"
+              },
+              {
+                "value": "10m-plus-huf",
+                "label": "10 000 000 HUF felett"
+              }
+            ]
+          },
+          "message": {
+            "label": "Miben segíthetek?",
+            "placeholder": "Például: webshop a pékségünknek online előrendeléssel"
+          },
+          "phone": {
+            "label": "Telefonszám (nem kötelező)",
+            "placeholder": "Telefonszám"
+          },
+          "attachment": {
+            "label": "Melléklet (nem kötelező)",
+            "clickToUpload": "Kattints a feltöltéshez",
+            "dragAndDrop": "vagy húzd ide a fájlt"
+          },
+          "errors": {
+            "nameMin": "Add meg a neved (legalább 2 karakter)",
+            "emailInvalid": "Adj meg egy érvényes email címet",
+            "messageMin": "Írj egy kicsit többet (legalább 20 karaktert)",
+            "generic": "Hiba történt. Próbáld újra, vagy írj nekem emailt."
+          },
+          "submit": "Üzenet küldése",
+          "sending": "Küldés…",
+          "privacyNote": "Az üzenet elküldésével semmire nem kötelezed el magad.",
+          "details": {
+            "label": "További részletek",
+            "hint": "Telefonszám, költségkeret, melléklet"
+          }
+        },
+        "homeTitle": "Mesélj a projektedről",
+        "homeDescription": "Írj néhány sort arról, mire van szükséged. Válaszolok, és egyeztetünk egy rövid, kötelezettség nélküli beszélgetést.",
+        "seo": {
+          "title": "Kapcsolat: mesélj a projektedről",
+          "description": "Írj néhány sort arról, mire van szükséged. 48 órán belül válaszolok, és egyeztetünk egy rövid, kötelezettség nélküli beszélgetést."
+        },
+        "breadcrumb": "Kapcsolat"
+      },
+      "cta": "Beszéljünk róla",
+      "process": {
+        "title": "Így dolgozom veled",
+        "description": "Az első beszélgetéstől az átadásig velem egyeztetsz.",
+        "steps": [
+          {
+            "title": "Bemutatkozó beszélgetés",
+            "body": "Kötetlen, kötelezettség nélküli beszélgetés arról, mire van szükséged. Közben kiderül, illünk-e egymáshoz."
+          },
+          {
+            "title": "Ajánlat",
+            "body": "Írásos ajánlat a terjedelemmel, az árral és az ütemtervvel, a megbeszéltek alapján."
+          },
+          {
+            "title": "Szerződés",
+            "body": "Ha mindketten egyetértünk, egyszerű szerződést kötünk, és kijelöljük a kezdés dátumát."
+          },
+          {
+            "title": "Fejlesztés és átadás",
+            "body": "Elkészítem, menet közben megmutatom a haladást, és átadom a kész munkát és a kódot. Végig közvetlenül elérsz."
+          }
+        ],
+        "timelinesTitle": "Jellemző időtartamok",
+        "timelines": [
+          ["Kisebb weboldal vagy webshop", "1–2 hét"],
+          ["Egyedi projekt, például egy alkalmazás első verziója", "4–6 hét"]
+        ],
+        "timelinesNote": "Mindkettő a terjedelemtől függ. A pontos ütemtervet az ajánlatban kapod meg.",
+        "timelinesScale": "hét"
+      }
+    },
+    "projects": {
+      "visit": "Megnézem az oldalt",
+      "types": {
+        "App Development": "Alkalmazásfejlesztés",
+        "Automation": "Automatizálás",
+        "UI/UX Design": "Felülettervezés",
+        "Optimization": "Sebességoptimalizálás",
+        "SaaS": "Előfizetéses szoftver",
+        "Integration": "Integráció"
+      },
+      "status": {
+        "Live": "Élesben",
+        "Offline": "Offline",
+        "In Progress": "Folyamatban"
+      },
+      "items": {
+        "4880cee2-fc96-451a-ac57-9ab72b104574": {
+          "title": "Egy mozi jegyfoglalása, újraépítve",
+          "description": "A Sugár Mozi jegyfoglaló oldala elavult technológián futott, amely nem tudta kezelni a hűségkártyákat és a vonalkódos beolvasást. Egy háromfős csapat vezető front-end fejlesztőjeként újraépítettem mindazt, amit a nézők használnak, a bejelentkezéstől a jegyvásárlásig. A vendégek most a telefonjukon választhatnak helyet, mielőtt fizetnek, és az új oldal az indulás óta a megnövekedett forgalmat is bírja."
+        },
+        "1ac51529-6ee6-4915-9fda-0c8193f7a7a9": {
+          "title": "Egy webshop felgyorsítása",
+          "description": "A Chocoflow WooCommerce-webshopja 15–20 másodperc alatt töltött be, így a böngészés és a vásárlás szinte lehetetlen volt. Megkerestem, mi lassítja, és átalakítottam, hogyan tárolja és tölti be az oldalait. Az oldalak most nagyjából 3 másodperc alatt jelennek meg, így a vásárlók hosszú várakozás nélkül nézelődhetnek és fizethetnek."
+        },
+        "b293e061-5725-4bb2-89a5-a21179918562": {
+          "title": "Örökbefogadási események állatmenhelyeknek",
+          "description": "A BarkDate örökbefogadási eseményekkel segít az állatmenhelyeknek gazdát találni a kutyáiknak, és a platformjuk teljes újraépítésre szorult. Én terveztem meg, hogyan épül fel az egész rendszer, és én készítettem el a weboldalt és a mögötte futó rendszert is. A menhelyek most egy helyen töltik fel a kutyáikat és kezelik az eseményeiket, a látogatók pedig böngészhetnek a kutyák között, és felvehetik a kapcsolatot a menhelyekkel. Az adminisztrációs felületet később egy másik fejlesztő építette meg erre az alapra."
+        },
+        "500de9e9-8911-4aa0-a58f-b21ac26c1aa3": {
+          "title": "Felügyeleti szoftver egy okos áramelosztóhoz",
+          "description": "Egy okos áramelosztó egységhez, amely a rákötött eszközöket látja el árammal, olyan szoftver kellett, amely megmutatja, mi történik benne. A hardvermérnökkel dolgoztam együtt, aki az eszköz saját kommunikációjáért felelt. Én készítettem el a mért adatokat begyűjtő részt, az adatokat tároló adatbázist és a felületet, amelyen megjelennek. A felhasználók szinte valós időben követhetik az egység elektromos adatait és állapotát."
+        },
+        "56219b28-ce9d-4c0f-983e-9d151f7ea4ff": {
+          "title": "Álláskereső alkalmazás húzásos párosítással",
+          "description": "A Reelu egy új álláskereső alkalmazás, amelyben a jelöltek digitális önéletrajzban mutatkoznak be, a jelöltek és az állások jobbra-balra húzással találnak egymásra, és minden találatból csevegés indulhat. Háromfős fejlesztőcsapat tagjaként én készítettem el mindent, amit a felhasználók látnak: a regisztrációt, az önéletrajz-szerkesztőt, a húzásos párosítást és a csevegést. A jelöltek és a cégek is egyértelmű úton jutnak el az első látogatástól az első beszélgetésig."
+        },
+        "618b69a5-5382-4519-99c8-6c7856982839": {
+          "title": "Egy online kurzusplatform megújítása",
+          "description": "A Mentortools egy aktívan használt online kurzusplatform, amelynek a felületét úgy kellett megújítani, hogy közben senkit ne zavarjon a munkában. Átdolgozom a felhasználók által látott képernyőket, hogy átláthatóbbak és könnyebben használhatók legyenek. Szorosan együtt dolgozom a back-end csapatukkal, így minden frissítés úgy kerül élesbe, hogy a platform közben is működik."
+        }
+      }
+    },
+    "subpage": {
+      "home": "Főoldal",
+      "breadcrumbLabel": "Útvonal"
+    },
+    "servicesHub": {
+      "seo": {
+        "title": "Szolgáltatások: weboldal, webshop, automatizálás, webalkalmazás",
+        "description": "Négy terület, amiben kisvállalkozásoknak segítek: weboldal, webshop, üzleti folyamatok automatizálása és egyedi webalkalmazás. Nézd meg, mit tartalmaz mindegyik, és milyen munkák állnak mögötte."
+      },
+      "title": "Weboldalak, webshopok, automatizálások és egyedi webalkalmazások",
+      "breadcrumb": "Szolgáltatások",
+      "process": "Minden projekt ugyanazt a négy lépést követi az első beszélgetéstől az átadásig. <link>Így dolgozom</link>."
+    },
+    "servicePage": {
+      "services": "Szolgáltatások",
+      "scopeTitle": "Mit készíthetek neked?",
+      "timeline": "Jellemző időtartam",
+      "process": "Mielőtt bármi elindul, írásos ajánlatot kapsz a terjedelemmel, az árral és a pontos ütemtervvel. <link>Így dolgozom</link>.",
+      "workTitle": "Munkák ezen a területen",
+      "noWork": {
+        "automation": "Ehhez még nincs ügyfélprojekt, amit megmutathatnék. A fenti példa egy saját eszközöm.",
+        "other": "Ehhez még nincs ügyfélprojekt, amit megmutathatnék."
+      },
+      "otherTitle": "További szolgáltatások"
+    },
+    "servicePages": {
+      "automation": {
+        "title": "Üzleti folyamatok automatizálása kisvállalkozásoknak",
+        "description": "Összekötöm a már használt eszközeidet, és automatizálom az ismétlődő lépéseket, így senkinek nem kell kézzel átmásolnia a rendeléseket, számlákat és riportokat. Az első beszélgetéstől az átadásig közvetlenül velem dolgozol.",
+        "scope": [
+          "A már használt eszközeid összekötése, hogy az adatok maguktól átkerüljenek egyikből a másikba",
+          "Rendelések és számlák feldolgozása újragépelés nélkül",
+          "Táblázatok kitöltése és riportok összeállítása automatikusan",
+          "Adatok szinkronban tartása a rendszereid között, ütemezett feladatok",
+          "Mesterséges intelligencia ott, ahol valóban segít"
+        ]
+      },
+      "website": {
+        "title": "Weboldal fejlesztés kisvállalkozásoknak",
+        "description": "Céges weboldalak, portfóliók és blogok, amelyekre a keresőben is rátalálnak, és amelyeket egy egyszerű szerkesztőben magad frissítesz. Egy kisebb weboldal jellemzően 1–2 hét.",
+        "scope": [
+          "Céges weboldalak, portfóliók és blogok",
+          "Úgy felépítve, hogy a keresőben is rád találjanak",
+          "A szövegeket és a képeket te magad cseréled, egy egyszerű szerkesztőben",
+          "Meglévő oldal megújítása vagy átköltöztetése új rendszerbe"
+        ]
+      },
+      "ecommerce": {
+        "title": "Webshop fejlesztés kisvállalkozásoknak",
+        "description": "Webáruházak ahhoz igazítva, ahogyan értékesítesz, a katalógustól a fizetésig, előrendeléssel is. A fizetés, a szállítás, a készlet és a számlázás a már használt eszközeidhez kapcsolódik.",
+        "scope": [
+          "Termékkatalógus, kosár és fizetés",
+          "Előrendelés, ha a készlet megérkezése előtt is árulnál",
+          "Fizetés, szállítás, készlet és számlázás a már használt eszközeidhez kötve",
+          "Meglévő webshop gyorsítása"
+        ]
+      },
+      "custom": {
+        "title": "Egyedi webalkalmazás fejlesztés",
+        "description": "Ha a kész megoldások nem illenek hozzád: a saját szoftvertermék első verziója, piactér, kurzusplatform, belső eszköz vagy a saját hardvereden futó szoftver. Egy első verzió jellemzően 4–6 hét.",
+        "scope": [
+          "A saját szoftverterméked első verziója",
+          "Piacterek és kurzusplatformok",
+          "Belső eszközök, a vállalkozásod működéséhez igazítva",
+          "A saját hardvereden futó szoftver"
+        ]
+      }
+    },
+    "portfolioPage": {
+      "seo": {
+        "title": "Munkáim: ügyfélprojektek",
+        "description": "Ügyfélprojektek, amelyeken dolgoztam, egy mozi jegyfoglalásától egy gyorsabb webshopig. Mindegyiknél leírom, mire volt szüksége az ügyfélnek, mi készült, és mit tesz most lehetővé."
+      },
+      "title": "Projektek, amelyeken dolgoztam",
+      "intro": "Weboldalak, webshopok és webalkalmazások valódi ügyfeleknek. Mindegyiknél leírom, mire volt szüksége az ügyfélnek, mi készült, és mit tesz most lehetővé.",
+      "breadcrumb": "Munkáim",
+      "error": "Most nem sikerült betölteni a projekteket. Próbáld újra később."
+    },
+    "caseStudy": {
+      "problem": "Mire volt szüksége az ügyfélnek?",
+      "built": "Mi készült?",
+      "outcome": "Mi változott?",
+      "service": "Szolgáltatás: {service}"
+    }
+  }
+}

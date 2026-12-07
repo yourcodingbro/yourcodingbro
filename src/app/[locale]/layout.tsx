@@ -3,9 +3,10 @@ import { notFound } from "next/navigation";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { Geist, Geist_Mono } from "next/font/google";
 import { ThemeProvider } from "next-themes";
-import CookieConsentBanner from "@/components/CookieConsentBanner";
-import QueryProvider from "@/lib/providers/QueryProvider";
+import { Analytics } from "@vercel/analytics/next";
+import CookieConsentBanner from "@/lib/components/banners/CookieConsentBanner";
 import { routing } from "@/i18n/routing";
+import { BASE_URL } from "@/config";
 import "../globals.css";
 
 const geistSans = Geist({
@@ -19,6 +20,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(BASE_URL),
   title: {
     default: "YourCodingBro",
     template: "%s | YourCodingBro",
@@ -59,13 +61,14 @@ export default async function RootLayout({
       suppressHydrationWarning
     >
       <body className="flex flex-col min-h-full">
+        <Analytics />
         <NextIntlClientProvider>
           <ThemeProvider
             attribute="data-theme"
             defaultTheme="dark"
             enableSystem
           >
-            <QueryProvider>{children}</QueryProvider>
+            {children}
             <CookieConsentBanner />
           </ThemeProvider>
         </NextIntlClientProvider>

@@ -1,24 +1,23 @@
 import type { Metadata } from "next";
 import type { FAQPage, WithContext } from "schema-dts";
 import { getTranslations } from "next-intl/server";
-import { routing } from "@/i18n/routing";
-import Header from "@/components/layout/Header";
-import Footer from "@/components/layout/Footer";
-import Hero from "@/components/sections/Hero";
-import ValueProp from "@/components/sections/ValueProp";
-import WhyUs from "@/components/sections/WhyUs";
-import Services from "@/components/sections/Services";
-import Portfolio from "@/components/sections/Portfolio";
-import SocialProof from "@/components/sections/SocialProof";
-import Contact from "@/components/sections/Contact";
-import FAQ from "@/components/sections/FAQ";
-import SectionBadgeDivider from "@/components/dividers/SectionBadgeDivider";
-import { BASE_URL } from "@/lib/constants/globals";
+import { routing, type Locale } from "@/i18n/routing";
+import { absoluteUrl } from "@/lib/seo";
+import Header from "@/lib/layout/Header";
+import Footer from "@/lib/layout/Footer";
+import Hero from "@/lib/layout/sections/Hero";
+import Services from "@/lib/layout/sections/Services";
+import Process from "@/lib/layout/sections/Process";
+import SelectedWork from "@/lib/layout/sections/SelectedWork";
+import SocialProof from "@/lib/layout/sections/SocialProof";
+import HomeContact from "@/lib/layout/sections/HomeContact";
+import FAQ from "@/lib/layout/sections/FAQ";
+import { BASE_URL } from "@/config";
 import {
   getPersonSchema,
   getServiceSchema,
   getWebsiteSchema,
-} from "@/lib/seo/rich-schemas";
+} from "@/schemas/rich-schemas";
 
 export async function generateMetadata({
   params,
@@ -45,7 +44,7 @@ export async function generateMetadata({
     openGraph: {
       title,
       description,
-      url: `${BASE_URL}/${locale}`,
+      url: absoluteUrl(locale as Locale, "/"),
       siteName: "YourCodingBro",
       locale: ogLocale,
       alternateLocale: routing.locales
@@ -69,13 +68,12 @@ export async function generateMetadata({
         "max-snippet": -1,
       },
     },
+    // Self-canonical and reciprocal hreflang; x-default is the unprefixed URL, which detects the visitor's language.
     alternates: {
-      canonical: `${BASE_URL}/${locale}`,
+      canonical: absoluteUrl(locale as Locale, "/"),
       languages: {
-        ...Object.fromEntries(
-          routing.locales.map((l) => [l, `${BASE_URL}/${l}`])
-        ),
-        "x-default": `${BASE_URL}/en`,
+        ...Object.fromEntries(routing.locales.map((l) => [l, absoluteUrl(l, "/")])),
+        "x-default": absoluteUrl(routing.defaultLocale, "/"),
       },
     },
   };
@@ -87,10 +85,7 @@ export default async function Home({
   params: Promise<{ locale: string }>;
 }) {
   const { locale } = await params;
-  const [t, tFaq] = await Promise.all([
-    getTranslations({ locale, namespace: "pages.homepage.sectionDividers" }),
-    getTranslations({ locale, namespace: "pages.homepage.faq" }),
-  ]);
+  const tFaq = await getTranslations({ locale, namespace: "pages.homepage.faq" });
 
   const faqItems = tFaq.raw("items") as { question: string; answer: string }[];
 
@@ -131,23 +126,21 @@ export default async function Home({
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
       />
-      <Header />
+      <div className="ycb-home contents">
+      <Header home />
       <main>
         <Hero />
-        <ValueProp depth="row" depthColor="via-violet/10" />
-        <SectionBadgeDivider>{t("whyUs")}</SectionBadgeDivider>
-        <WhyUs depth="circles" depthColor="bg-brand/10" />
-        <Services depth="row" depthColor="via-accent/5" />
-        <SectionBadgeDivider>{t("results")}</SectionBadgeDivider>
-        <Portfolio depth="circles" depthColor="bg-violet/15" />
-        <SocialProof depth="row" depthColor="via-brand/15" />
-        <SectionBadgeDivider>{t("faq")}</SectionBadgeDivider>
-        <FAQ depth="circles" depthColor="bg-violet/15" />
-        <Contact />
+        <Services />
+        <Process />
+        <SocialProof />
+        <SelectedWork />
+        <FAQ />
+        <HomeContact />
       </main>
       {process.env.CONTACT_EMAIL && (
         <Footer contactEmail={process.env.CONTACT_EMAIL} />
       )}
+      </div>
     </>
   );
 }
